@@ -25,7 +25,7 @@ void UIManager::Init(Player* player)
 {
     LOGA(SYSTEM, "[UI Manager] Create Instance.");
     if (!player)
-        LOGA(ERROR, "[UI Manager] m_player initialised to nullptr.");
+        LOGA(ERR, "[UI Manager] m_player initialised to nullptr.");
     m_player = player;
 }
 
@@ -56,7 +56,7 @@ int UIManager::ReadHighScore()
     std::ifstream in(m_highScorePath);
     if (!in)
     {
-        LOGA(ERROR, "[UI Manager] %s could not be found\n", m_highScorePath.c_str());
+        LOGA(ERR, "[UI Manager] %s could not be found\n", m_highScorePath.c_str());
         return 0;
     }
 
@@ -64,7 +64,7 @@ int UIManager::ReadHighScore()
     in >> score;
     if (!in) 
     {
-        LOGA(ERROR, "[UI Manager] %s could not be read\n", m_highScorePath.c_str());
+        LOGA(ERR, "[UI Manager] %s could not be read\n", m_highScorePath.c_str());
         return 0;
     }
     m_highScore = score;
@@ -81,7 +81,7 @@ void UIManager::SaveHighScore(int score)
     std::ofstream out(m_highScorePath);
     if (!out)
     {
-        LOGA(ERROR, "[UI Manager] failed to open %s\n", m_highScorePath.c_str());
+        LOGA(ERR, "[UI Manager] failed to open %s\n", m_highScorePath.c_str());
         return;
     }
     m_highScore = score;
@@ -92,7 +92,7 @@ int UIManager::GetPlayerHealth() const
 {
     if (!m_player)
     {
-        LOGA(ERROR, "[UI Manager] m_player is nullptr. Call Init() first.\n");
+        LOGA(ERR, "[UI Manager] m_player is nullptr. Call Init() first.\n");
         return 0;
     }
     return m_player->GetHealth();

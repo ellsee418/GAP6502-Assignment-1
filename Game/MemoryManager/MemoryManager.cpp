@@ -89,7 +89,7 @@ void MemoryManager::AllocateSlab(const size_t& slabIndex)
 {
 	if (slabIndex > sNumSlabs)
 	{
-		LOGF(ERROR, "Slab allocation refused. Slab Index: %zu is out of range: %zu ", slabIndex, sNumSlabs);
+		LOGF(ERR, "Slab allocation refused. Slab Index: %zu is out of range: %zu ", slabIndex, sNumSlabs);
 		return;
 	}
 
@@ -170,7 +170,7 @@ inline void MemoryManager::Deallocate(void* deleted)
 	if (!header) return;
 	if (header->isFree)
 	{
-		LOGF(ERROR, "Error trying to free %p. Memory has already been deallocated.\n", header);
+		LOGF(ERR, "Error trying to free %p. Memory has already been deallocated.\n", header);
 		return;
 	}
 	if (!header->slab) return HeapDeallocate(deleted, header);

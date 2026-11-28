@@ -36,6 +36,6 @@ private:
 	int m_score;
 	Player* m_player;
 	int m_highScore;
-	const std::string m_highScorePath = "Log/highscore.txt";
+	const std::string m_highScorePath = "Score/highscore.txt";
 };
 

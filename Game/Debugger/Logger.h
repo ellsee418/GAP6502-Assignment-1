@@ -10,7 +10,7 @@
 enum LogType
 {
 	INFO = 0,
-	ERROR,
+	ERR,
 	WARNING,
 	SUCCESS,
 	SYSTEM
@@ -29,7 +29,6 @@ public:
 	void LogToConsole(const LogType& type, const char* log, ...);
 	void ImmediateLogToFileAlways(const char* fileName, const LogType& type, const char* log, ...);
 
-	char* AppendColourToString(const LogType& type, const char* log);
 
 	Logger(Logger& other) = delete;
 	void operator=(const Logger&) = delete;
@@ -37,15 +36,20 @@ private:
 	const char* m_logFileName;
 	FILE* m_logFile;
 
+
+	Logger();
+	static Logger* sInstance;
+	void LogToConsole(const LogType& type, const char* log, va_list& args);
+	char* FormatForFile(const char* log, const va_list& args);
+	char* AppendColourToString(const LogType& type, const char* log);
+	void ClearLogFolder();
+
 	void* operator new(size_t size);
 	void* operator new[](size_t size);
 	void operator delete(void* ptrToDelete);
 	void operator delete[](void* ptrToDelete);
 protected:
-	Logger();
-	static Logger* sInstance;
-	void LogToConsole(const LogType& type, const char* log, va_list& args);
-	char* FormatForFile(const char* log, const va_list& args);
+
 };
 
 #ifdef _DEBUG

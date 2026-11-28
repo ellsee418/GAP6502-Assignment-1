@@ -3,6 +3,9 @@
 #include "Logger.h"
 #include <memory>
 #include <stdexcept>
+#ifdef _WIN32
+	#include <windows.h>// i hate this guy man
+#endif
 
 
 Logger* Logger::sInstance = nullptr;
@@ -15,9 +18,10 @@ Logger::Logger()
 
 void Logger::Init()
 {
+	ClearLogFolder();
 	m_logFile = fopen(m_logFileName, "w");
 	if (!m_logFile)
-		throw std::runtime_error("Error opening log file.");
+		throw std::runtime_error("[Logger] Error opening log file.");
 }
 
 void Logger::DeInit()
@@ -74,16 +78,29 @@ void Logger::LogToFile(const LogType& type, const char* log, ...)
 
 void Logger::ImmediateLogToFileAlways(const char* fileName, const LogType& type,  const char* log, ...)// Logs to specified file on call. File passed is opened and closed per call.
 {
-	// i miss new/delete
+	// i miss std::string
 	const char* folder = "Log/";
-	char* path = static_cast<char*>(malloc(strlen(folder) + strlen(fileName) + 1));
-	strcpy(path, folder);
-	strcat(path, fileName);
+	size_t buffer = strlen(folder) + strlen(fileName) + 1;
+	char* path = static_cast<char*>(malloc(buffer));
+	snprintf(path, buffer, "%s%s", folder, fileName);
 
-	FILE* file = fopen(path, "ab");// appends but creates file if doesnt exist.
+	printf("path: %s\n", path);
+
+	if (path == NULL)
+	{
+		LOGA(ERR, "[Logger] Immediate Log to file: %s failed.", fileName);
+		free(path);
+		return;
+	}
+
+
+	//bool exists = (_access(path, 00) == 0);// returns 0 if exists
+	FILE* file = fopen(path, "ab");
+
 	if (!file)
 	{
-		LOGA(ERROR, "[Logger] Immediate Log to file: %s failed.", fileName);
+		LOGA(ERR, "[Logger] Immediate Log to file: %s failed.", fileName);
+		free(path);
 		return;
 	}
 
@@ -91,6 +108,7 @@ void Logger::ImmediateLogToFileAlways(const char* fileName, const LogType& type,
 	va_start(args, log);
 
 	char* out = FormatForFile(log, args);
+	printf("[%s] ", fileName);
 	LogToConsole(type, log, args);
 
 	if (file)
@@ -98,8 +116,8 @@ void Logger::ImmediateLogToFileAlways(const char* fileName, const LogType& type,
 		vfprintf(file, out, args);
 		fprintf(file, "\n");
 		fflush(file);
+		fclose(file);
 	}
-	fclose(file);
 	free(out);
 }
 
@@ -127,7 +145,7 @@ char* Logger::AppendColourToString(const LogType& type, const char* log)
 	const char* colour;
 	switch (type)
 	{
-	case LogType::ERROR:
+	case LogType::ERR:
 		colour = "\033[31m";// RED
 		break;
 	case LogType::SUCCESS:
@@ -147,11 +165,50 @@ char* Logger::AppendColourToString(const LogType& type, const char* log)
 	char* out = static_cast<char*>(malloc(len));
 
 	if (out != NULL)
-	{
-		strcpy(out, colour);
-		strcat(out, log);
-	}
+		snprintf(out, len, "%s%s", colour, log);// might be using this wrong - no va_list
+
 	return out;
+}
+
+void Logger::ClearLogFolder()
+{
+#ifdef _WIN32
+	// this took too long idc if theres a better way.
+	printf("[Logger] Clearing log folder...\n");
+	const char* folder = "Log";
+
+	size_t buffer = strlen(folder) + strlen("/*") + 1;
+	char* path = static_cast<char*>(malloc(buffer));
+	snprintf(path, buffer, "%s/*", folder);
+
+	WIN32_FIND_DATAA fileData;
+	HANDLE hFind = FindFirstFileA(path, &fileData);
+
+	if (hFind == INVALID_HANDLE_VALUE) 
+	{
+		printf("[Logger] FindFirstFile in ClearLogFolder failed.\n");
+		return;
+	}
+
+	do
+	{
+		if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+			continue;
+
+		size_t buffer = strlen(folder) + strlen("/") + strlen(fileData.cFileName) + 1;
+		char* fullPath = static_cast<char*>(malloc(buffer));
+		snprintf(fullPath, buffer, "%s/%s", folder, fileData.cFileName);
+
+		printf("[Logger] deleting file %s\n", fullPath);
+		DeleteFileA(fullPath);
+	} while (FindNextFileA(hFind, &fileData));
+
+	FindClose(hFind);
+
+#else
+	throw std::runtime_error("[Logger] ClearLogFolder not implemented on this platform.");
+	// sorry matt :(
+#endif
 }
 
 char* Logger::FormatForFile(const char* log, const va_list& args)// does not consume va_list arg
