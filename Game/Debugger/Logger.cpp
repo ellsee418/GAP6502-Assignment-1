@@ -72,6 +72,31 @@ void Logger::LogToFile(const LogType& type, const char* log, ...)
 	free(out);
 }
 
+void Logger::ImmediateLogToFileAlways(const char* filePath, const LogType& type,  const char* log, ...)// Logs to specified file on call. File passed is opened and closed per call.
+{
+	FILE* file = fopen(filePath, "ab");// appends but creates file if doesnt exist.
+	if (!file)
+	{
+		LOGA(ERROR, "[Logger] Immediate Log to file: %s failed.", filePath);
+		return;
+	}
+
+	va_list args;
+	va_start(args, log);
+
+	char* out = FormatForFile(log, args);
+	LogToConsole(type, log, args);
+
+	if (file)
+	{
+		vfprintf(file, out, args);
+		fprintf(file, "\n");
+		fflush(file);
+	}
+	fclose(file);
+	free(out);
+}
+
 void Logger::LogToConsole(const LogType& type, const char* log, ...)// forced new line
 {
 	va_list args;
@@ -81,6 +106,7 @@ void Logger::LogToConsole(const LogType& type, const char* log, ...)// forced ne
 	printf("\033[0m");
 	va_end(args);
 }
+
 
 void Logger::LogToConsole(const LogType& type, const char* log, va_list& args)// internal only - forced new line
 {

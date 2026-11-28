@@ -27,6 +27,7 @@ public:
 	void LogToFileAlways(const LogType& type, const char* log, ...);
 	void LogToFile(const LogType& type, const char* log, ...);
 	void LogToConsole(const LogType& type, const char* log, ...);
+	void ImmediateLogToFileAlways(const char* fileName, const LogType& type, const char* log, ...);
 
 	char* AppendColourToString(const LogType& type, const char* log);
 
@@ -51,6 +52,7 @@ protected:
 #define LOGA(x, y, ...) Logger::Get()->LogToFileAlways(x, y, __VA_ARGS__) // console ALWAYS file ALWAYS
 #define LOGF(x, y, ...) Logger::Get()->LogToFile(x, y, __VA_ARGS__)		// console !TEST  file ALWAYS
 #define LOGC(x, y, ...) Logger::Get()->LogToConsole(x, y, __VA_ARGS__)	// console ALWAYS file NEVER
+#define IMLOGA(x, y,z, ...) Logger::Get()->ImmediateLogToFileAlways(x, y,z, __VA_ARGS__) // console ALWAYS file ALWAYS - opens file in place
 #endif
 
 #ifndef _DEBUG

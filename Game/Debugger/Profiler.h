@@ -1,6 +1,9 @@
 #pragma once
 #include "Logger.h"
 #include <chrono>// scopetimer
+
+
+// make this the controller for the other classes
 class Profiler
 {
 public:
@@ -13,7 +16,7 @@ private:
 
 class ScopeTimer
 {
-#define SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name st based on line num to ensure different names.
+#define _SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name st based on line num to ensure different names.
 public:
 	ScopeTimer(const char* func);
 	~ScopeTimer();

@@ -1,7 +1,7 @@
 #include "Profiler.h"
 
 ScopeTimer::ScopeTimer(const char* func)
-	: m_func(func)
+	: m_func(func), m_elapsed(0)
 {
 	m_start = std::chrono::high_resolution_clock::now();
 }
