@@ -2,6 +2,7 @@
 #include "Collision.hpp"
 #include "Renderer.h"
 #include "Entity.h"
+#include "Projectile.h"
 
 
 EntityManager* EntityManager::sInstance = nullptr;
@@ -15,10 +16,12 @@ EntityManager* EntityManager::Get()
 void EntityManager::Init()
 {
 	sInstance = new EntityManager();
+	InstanceCount<Projectile>::Reset();
 }
 
 void EntityManager::DeInit()
 {
+	InstanceCount<Projectile>::PrintTotal();
 	ResetEntities();
 	delete sInstance;
 	sInstance = nullptr;

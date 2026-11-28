@@ -1,6 +1,6 @@
 #pragma once
 #include "Logger.h"
-//#include "Timer.h"
+#include <chrono>// scopetimer
 class Profiler
 {
 public:
@@ -11,7 +11,17 @@ private:
 
 };
 
-
+class ScopeTimer
+{
+#define SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name st based on line num to ensure different names.
+public:
+	ScopeTimer(const char* func);
+	~ScopeTimer();
+private:
+	const char* m_func;
+	std::chrono::time_point<std::chrono::high_resolution_clock> m_start;
+	std::chrono::high_resolution_clock::duration m_elapsed;
+};
 
 //https://stackoverflow.com/questions/700097/memory-allocation-profiling-in-c
 // add as base class to any object for instance stats
@@ -23,8 +33,14 @@ class InstanceCount
 	static int s_totalInstanceCount;
 	static bool s_hasPrinted;
 public:
-	InstanceCount() { s_currentInstanceCount++; s_totalInstanceCount++; }
-	~InstanceCount() { s_currentInstanceCount--; PrintTotal(); }
+	InstanceCount() { s_currentInstanceCount++; s_totalInstanceCount++;  }
+	~InstanceCount() { s_currentInstanceCount--; }
+	static void Reset()
+	{
+		s_currentInstanceCount = 0;
+		s_totalInstanceCount = 0;
+		s_hasPrinted = false;
+	}
 	
 	static void PrintCurrent()
 	{
