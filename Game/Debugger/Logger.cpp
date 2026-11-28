@@ -72,12 +72,18 @@ void Logger::LogToFile(const LogType& type, const char* log, ...)
 	free(out);
 }
 
-void Logger::ImmediateLogToFileAlways(const char* filePath, const LogType& type,  const char* log, ...)// Logs to specified file on call. File passed is opened and closed per call.
+void Logger::ImmediateLogToFileAlways(const char* fileName, const LogType& type,  const char* log, ...)// Logs to specified file on call. File passed is opened and closed per call.
 {
-	FILE* file = fopen(filePath, "ab");// appends but creates file if doesnt exist.
+	// i miss new/delete
+	const char* folder = "Log/";
+	char* path = static_cast<char*>(malloc(strlen(folder) + strlen(fileName) + 1));
+	strcpy(path, folder);
+	strcat(path, fileName);
+
+	FILE* file = fopen(path, "ab");// appends but creates file if doesnt exist.
 	if (!file)
 	{
-		LOGA(ERROR, "[Logger] Immediate Log to file: %s failed.", filePath);
+		LOGA(ERROR, "[Logger] Immediate Log to file: %s failed.", fileName);
 		return;
 	}
 
