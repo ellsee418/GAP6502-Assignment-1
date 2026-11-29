@@ -11,7 +11,7 @@
 Logger* Logger::sInstance = nullptr;
 
 Logger::Logger()
-	: m_logFileName("Log/log.txt"), m_logFile(nullptr)
+	: m_logFileName("Log/main.log"), m_logFile(nullptr)
 {
 	Init();
 }
