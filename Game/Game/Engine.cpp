@@ -6,6 +6,7 @@
 #include "Menu.h"
 #include "GameOver.h"
 #include "Logger.h"
+#include "FPSCounter.h"
 
 //only for DeInit()
 #include "UIManager.h"
@@ -18,6 +19,7 @@ Engine::Engine()
 {
 	LOGA(SYSTEM, "[Engine] Create Instance.");
 	InitRand();
+	FPSCounter::Init(true);
 	m_gameState->Enter();
 }
 
@@ -76,6 +78,7 @@ void Engine::Run()
 void Engine::DeInit()
 {
 	// could put somewhere else so Engine doesnt have to include everything?
+	FPSCounter::DeInit();
 	UIManager::Get()->DeInit();
 	Renderer::Get()->DeInit();
 	InputManager::Get()->DeInit();
@@ -90,6 +93,7 @@ void Engine::Update()
 	{
 		if (HandleGameState()) break;
 		m_gameState->Update();
+		FPSCounter::Update();
 		m_endGame = EventManager::PollEvents(Renderer::Get()->Window());
 	}
 	DeInit();

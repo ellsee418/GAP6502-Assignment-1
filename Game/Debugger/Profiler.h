@@ -14,6 +14,8 @@ private:
 
 };
 
+
+// instrumental
 class ScopeTimer
 {
 #define _SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name st based on line num to ensure different names.

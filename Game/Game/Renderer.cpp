@@ -4,13 +4,14 @@
 #include "common.h"
 #include "Button.h"
 #include "Logger.h"
+#include "FPSCounter.h"
 
 Renderer* Renderer::sInstance = nullptr;
 
 Renderer::Renderer(unsigned int width = WIN_WIDTH, unsigned int height = WIN_HEIGHT)
 	: m_window(nullptr)
 {
-	LOGA(SYSTEM, "[Renderer] Create Instance.");
+	LOGA(SYSTEM, "[Renderer] Created Instance.");
 	Init();
 	m_font.loadFromFile("Assets/Pong.ttf");
 }
@@ -28,7 +29,7 @@ Renderer* Renderer::Get()
 void Renderer::Init()
 {
 	m_window = new sf::RenderWindow(sf::VideoMode({ WIN_WIDTH, WIN_HEIGHT }), "video game");
-	m_window->setFramerateLimit(60);
+	m_window->setFramerateLimit(120);// 120 -> ~60 likewise 60 -> ~30
 	sf::Image icon;
 	if (icon.loadFromFile("Assets/icon.png"))
 		m_window->setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());
@@ -64,6 +65,7 @@ void Renderer::Render(std::vector<IEntity*>& vec)
 
 	m_window->draw(scoreText);
 	m_window->draw(healthText);
+	if (FPSCounter::ShouldRender()) RenderFPS();
 	m_window->display();
 }
 
@@ -80,6 +82,7 @@ void Renderer::Render(sf::Text& txt, int score)
 
 	m_window->draw(scoreText);
 	m_window->draw(highScoreText);
+	if (FPSCounter::ShouldRender()) RenderFPS();
 	m_window->display();
 }
 
@@ -97,8 +100,24 @@ void Renderer::Render(std::vector<Button*>& vec, sf::Font font)
 		m_window->draw(vec[i]->GetShape());
 		m_window->draw(vec[i]->GetText());
 	}
-
+	if (FPSCounter::ShouldRender()) RenderFPS();
 	m_window->display();
+}
+
+void Renderer::RenderFPS()
+{
+	if(!FPSCounter::ShouldRender()) return;
+
+	sf::Text FPSText;
+	const float padding = 4.f;
+	std::string FPSStr = "FPS: " + std::to_string(FPSCounter::GetFPS());
+	FPSText.setFont(m_font);
+	FPSText.setString(FPSStr);
+	FPSText.setCharacterSize(15);
+	FPSText.setFillColor(sf::Color::Green);
+
+	FPSText.setPosition(padding, padding);
+	m_window->draw(FPSText);
 }
 
 

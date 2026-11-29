@@ -39,7 +39,6 @@ Logger* Logger::Get()
 	return sInstance;
 }
 
-
 void Logger::LogToFileAlways(const LogType& type, const char* log, ...)// logs to console and file - forced new line
 {
 	va_list args;
@@ -173,7 +172,6 @@ char* Logger::AppendColourToString(const LogType& type, const char* log)
 void Logger::ClearLogFolder()
 {
 #ifdef _WIN32
-	// this took too long idc if theres a better way.
 	printf("[Logger] Clearing log folder...\n");
 	const char* folder = "Log";
 
@@ -201,9 +199,11 @@ void Logger::ClearLogFolder()
 
 		printf("[Logger] deleting file %s\n", fullPath);
 		DeleteFileA(fullPath);
+		free(fullPath);
 	} while (FindNextFileA(hFind, &fileData));
 
 	FindClose(hFind);
+	free(path);
 
 #else
 	throw std::runtime_error("[Logger] ClearLogFolder not implemented on this platform.");
