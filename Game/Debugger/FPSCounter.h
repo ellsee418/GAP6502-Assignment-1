@@ -13,11 +13,18 @@ public:
 	static const Timer& GetTimer();
 	static const bool& ShouldRender();
 	static const int& GetFPS();
+	static void Tick();
 	static void Update();
 private:
 	static Timer* m_timer;
-	static float m_FPS;
+	static float s_FPS;
+	static float s_FPS_high;
+	static float s_FPS_low;
 	static bool b_render;
+	static bool b_init;
+
+	static int s_totalFrameCounts;
+	static int s_totalFrames;
 protected:
 
 };
