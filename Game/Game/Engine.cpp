@@ -6,9 +6,9 @@
 #include "Menu.h"
 #include "GameOver.h"
 #include "Logger.h"
-#include "FPSCounter.h"
 
 //only for DeInit()
+#include "FPSCounter.h"
 #include "UIManager.h"
 #include "InputManager.h"
 

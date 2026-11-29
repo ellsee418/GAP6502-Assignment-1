@@ -83,8 +83,6 @@ void Logger::ImmediateLogToFileAlways(const char* fileName, const LogType& type,
 	char* path = static_cast<char*>(malloc(buffer));
 	snprintf(path, buffer, "%s%s", folder, fileName);
 
-	printf("path: %s\n", path);
-
 	if (path == NULL)
 	{
 		LOGA(ERR, "[Logger] Immediate Log to file: %s failed.", fileName);

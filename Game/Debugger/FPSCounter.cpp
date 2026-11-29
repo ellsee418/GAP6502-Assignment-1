@@ -71,7 +71,7 @@ void FPSCounter::Update()
 	}
 	b_init = true;
 
-	s_FPS = 1 / m_timer->GetDeltaTime();// in seconds
+	s_FPS = 1 / m_timer->GetDeltaTime();// in seconds - not smoothed
 	if (s_FPS > s_FPS_high) s_FPS_high = s_FPS;
 	if (s_FPS < s_FPS_low) s_FPS_low = s_FPS;
 

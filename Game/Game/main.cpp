@@ -16,4 +16,13 @@ int main(int argc, char* argv[])
 }
 
 // TODO:
-// sampling profiler man u spent 3 hours on logger again bro smh
+// sampling profiler **
+// smoothed FPS counter
+// memory profiler - move some of MM functionality into profiler *
+// - Where it is stored
+// - How long it exists
+// - Rate of allocation and deallocation
+// - Leaked memory
+// 
+// 
+
