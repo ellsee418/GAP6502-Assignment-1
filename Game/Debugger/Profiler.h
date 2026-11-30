@@ -12,7 +12,7 @@ public:
 	void DeInit();
 
 	static Profiler* Get();
-	void AddFuncToMap(const char* funcName, const float& lifetime);
+	void AddFuncToMap(const char* funcName, const std::chrono::nanoseconds& lifetime);
 
 	Profiler(Profiler& other) = delete;
 	void operator=(const Profiler&) = delete;
@@ -23,7 +23,7 @@ private:
 	void Init();
 	void LogMap();
 
-	static std::unordered_multimap<const char*, float>* m_funcMap;
+	static std::unordered_multimap<const char*, std::chrono::nanoseconds>* m_funcMap;
 };
 
 
