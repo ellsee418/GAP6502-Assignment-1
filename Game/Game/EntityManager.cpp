@@ -51,6 +51,7 @@ void EntityManager::ResetEntities()
 
 void EntityManager::HandleEntities()
 {
+	_SCOPE_TIMER;
 	for (int i = 0 ; i < m_entities.size(); ++i)
 	{
 		IEntity* e = m_entities[i];

@@ -16,8 +16,14 @@ void Profiler::Init()
 void Profiler::LogMap()
 {
 	using pair = const std::pair<const char*, float>&;
+
 	for (pair it : *m_funcMap)
-		IMLOGA("func.log", INFO, "Function: '%s()' lasted for: %f seconds.\n ", it.first, it.second);
+	{
+		std::pair its = m_funcMap->equal_range(it.first);
+
+		if(it == its.end)
+	}
+		//IMLOGA("func.log", INFO, "Function: '%s()' lasted for: %f seconds.\n ", it.first, it.second);
 }
 
 void Profiler::DeInit()
