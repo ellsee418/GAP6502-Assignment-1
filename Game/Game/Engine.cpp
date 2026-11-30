@@ -80,12 +80,12 @@ void Engine::Run()
 void Engine::DeInit()
 {
 	// could put somewhere else so Engine doesnt have to include everything?
-	FPSCounter::DeInit();
 	UIManager::Get()->DeInit();
 	Renderer::Get()->DeInit();
 	InputManager::Get()->DeInit();
-	LOGA(SYSTEM, "[Engine] Cleaning up...");
+	FPSCounter::DeInit();
 	Profiler::Get()->DeInit();
+	LOGA(SYSTEM, "[Engine] Cleaning up...");
 	delete m_gameState;
 	delete sInstance;
 }

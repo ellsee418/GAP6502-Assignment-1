@@ -17,6 +17,9 @@ void Profiler::Init()
 
 void Profiler::LogMap()
 {
+	if (m_funcMap->empty()) return;
+
+	LOGC(SYSTEM, "[Profiler] Logging functions measured with ScopeTimer:\n");
 	m_funcMap->insert({ "end", nano(0)});// to make loop work
 	using pair = const std::pair<const char*, nano>&;
 

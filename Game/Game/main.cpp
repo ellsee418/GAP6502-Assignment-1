@@ -21,6 +21,7 @@ int main(int argc, char* argv[])
 // memory profiler - move some of MM functionality into profiler *
 //		- Where it is stored
 //		- How long it exists
+class Timer;
 //		- Rate of allocation and deallocation
 //		- Leaked memory
 // make release build work

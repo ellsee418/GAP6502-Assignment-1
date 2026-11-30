@@ -1,6 +1,5 @@
 #pragma once
 #include "Logger.h"
-#include "Timer.h"// instancecount
 #include <unordered_map>// profiler
 #include <chrono>// scopetimer
 
