@@ -1,7 +1,7 @@
 #pragma once
 #include "Character.h"
-#include "Timer.h"
 #include "Profiler.h"
+#include "Timer.h"
 
 class Enemy : public Character
 #if defined _DEBUG

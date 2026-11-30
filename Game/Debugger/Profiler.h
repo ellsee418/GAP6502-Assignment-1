@@ -1,5 +1,6 @@
 #pragma once
 #include "Logger.h"
+#include "Timer.h"// instancecount
 #include <unordered_map>// profiler
 #include <chrono>// scopetimer
 
@@ -13,6 +14,7 @@ public:
 
 	static Profiler* Get();
 	void AddFuncToMap(const char* funcName, const std::chrono::nanoseconds& lifetime);
+	
 
 	Profiler(Profiler& other) = delete;
 	void operator=(const Profiler&) = delete;
@@ -66,7 +68,8 @@ public:
 	static void PrintTotal()
 	{
 		if (s_hasPrinted) return;
-		LOGA(SYSTEM, "%d total instances of %s, %d bytes total.\n", s_totalInstanceCount, typeid(T).name(), (sizeof(T) * s_totalInstanceCount));
+
+		IMLOGA("instanceCount.log", SYSTEM, " %d total instances of %s, %d bytes total. ", s_totalInstanceCount, typeid(T).name(), (sizeof(T) * s_totalInstanceCount));
 		s_hasPrinted = true;
 	}
 };

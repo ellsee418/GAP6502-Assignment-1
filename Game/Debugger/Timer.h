@@ -13,6 +13,9 @@ public:
 	float GetDeltaTime() const;
 	float GetTotalTime() const;
 	void Reset();
+
+	static tm GetCurrentTime();
+	static const char* GetCurrentTimeStrf();
 private:
 	TimePoint m_lastTime;
 	TimePoint m_startTime;

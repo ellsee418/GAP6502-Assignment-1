@@ -30,3 +30,22 @@ void Timer::Reset()
 	m_deltaTime = 0.f;
 	m_totalTime = 0.f;
 }
+
+tm Timer::GetCurrentTime()
+{
+	auto now = std::chrono::system_clock::now();// i genuinely couldnt get this to compile without auto
+	std::time_t t = std::chrono::system_clock::to_time_t(now);
+
+	std::tm tmBuffer;
+	localtime_s(&tmBuffer, &t);
+
+	return tmBuffer;
+}
+
+const char* Timer::GetCurrentTimeStrf()
+{
+	tm tmBuffer = GetCurrentTime();
+	char buffer[18];
+	strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", &tmBuffer);
+	return buffer;
+}
