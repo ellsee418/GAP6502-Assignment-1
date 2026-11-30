@@ -18,6 +18,7 @@ Menu::~Menu()
 void Menu::Init()
 {
 	m_font.loadFromFile("Assets/Pong.ttf");
+
 	m_play = new Button(m_font, "Play", { 0.f,0.f });
 	m_quit = new Button(m_font, "Quit", { 0.f,0.f });
 

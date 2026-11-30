@@ -11,6 +11,7 @@
 #include "FPSCounter.h"
 #include "UIManager.h"
 #include "InputManager.h"
+#include "Profiler.h"
 
 Engine* Engine::sInstance = nullptr;
 
@@ -20,6 +21,7 @@ Engine::Engine()
 	LOGA(SYSTEM, "[Engine] Create Instance.");
 	InitRand();
 	FPSCounter::Init(true);
+	Profiler::Get();
 	m_gameState->Enter();
 }
 
@@ -83,6 +85,7 @@ void Engine::DeInit()
 	Renderer::Get()->DeInit();
 	InputManager::Get()->DeInit();
 	LOGA(SYSTEM, "[Engine] Cleaning up...");
+	Profiler::Get()->DeInit();
 	delete m_gameState;
 	delete sInstance;
 }

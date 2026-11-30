@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS 
+#define _CRT_SECURE_NO_WARNINGS
 
 #include "Logger.h"
 #include <memory>
@@ -188,7 +188,7 @@ void Logger::ClearLogFolder()
 
 	do
 	{
-		if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		if (fileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)// ignore folders
 			continue;
 
 		size_t buffer = strlen(folder) + strlen("/") + strlen(fileData.cFileName) + 1;

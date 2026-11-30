@@ -1,5 +1,6 @@
 #pragma once
 #include "Logger.h"
+#include <unordered_map>// profiler
 #include <chrono>// scopetimer
 
 
@@ -7,11 +8,22 @@
 class Profiler
 {
 public:
+	~Profiler() = default;
+	void DeInit();
 
+	static Profiler* Get();
+	void AddFuncToMap(const char* funcName, const float& lifetime);
+
+	Profiler(Profiler& other) = delete;
+	void operator=(const Profiler&) = delete;
 protected:
-
+	Profiler();
+	static Profiler* sInstance;
 private:
+	void Init();
+	void LogMap();
 
+	static std::unordered_multimap<const char*, float>* m_funcMap;
 };
 
 
@@ -23,7 +35,7 @@ public:
 	ScopeTimer(const char* func);
 	~ScopeTimer();
 private:
-	const char* m_func;
+	const char* m_funcName;
 	std::chrono::time_point<std::chrono::high_resolution_clock> m_start;
 	std::chrono::high_resolution_clock::duration m_elapsed;
 };
