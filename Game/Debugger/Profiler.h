@@ -7,12 +7,14 @@
 // make this the controller for the other classes
 class Profiler
 {
+	struct FPS_Data;
 public:
 	~Profiler() = default;
 	void DeInit();
 
 	static Profiler* Get();
 	void AddFuncToMap(const char* funcName, const std::chrono::nanoseconds& lifetime);
+	void AddFrameData(const FPS_Data& frameData);
 	
 
 	Profiler(Profiler& other) = delete;
@@ -21,17 +23,32 @@ protected:
 	Profiler();
 	static Profiler* sInstance;
 private:
+	struct FPS_Data
+	{
+		float high = 0;
+		float low = 0;
+		float average = 0;
+		bool operator==(const float& n)
+		{
+			return (high == n &&
+					low == n &&
+					average == n);
+		}
+	};
+
 	void Init();
 	void LogFunctionMap();
+	void LogFrameStats();
 
 	static std::unordered_multimap<const char*, std::chrono::nanoseconds>* m_funcMap;
+	FPS_Data m_frameData;
 };
 
 
 // instrumental
 class ScopeTimer
 {
-#define _SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name st based on line num to ensure different names.
+#define _SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name based on line num to ensure different names.
 public:
 	ScopeTimer(const char* func);
 	~ScopeTimer();

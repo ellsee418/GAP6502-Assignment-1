@@ -1,5 +1,6 @@
 #include "FPSCounter.h"
 #include "Logger.h"
+#include "Profiler.h"
 
 FPSCounter* FPSCounter::sInstance = nullptr;
 
@@ -11,7 +12,7 @@ FPSCounter* FPSCounter::Get()
 
 FPSCounter::FPSCounter()
     : m_timer(nullptr),m_rawFPS(0.f), m_rawFPS_high(0.f), m_rawFPS_low(INT_MAX), m_smoothFPS(0.f), b_render(false),
-    b_init(false), m_totalFrameCounts(0), m_totalFrames(0),  m_frameTimes(nullptr),  m_frameIdx(0), m_frameRate(0)
+      b_init(false), m_totalFrameCounts(0), m_totalFrames(0),  m_frameTimes(nullptr),  m_frameIdx(0), m_frameRate(0)
 {
 }
 
@@ -30,15 +31,8 @@ void FPSCounter::Init(const unsigned int& fpsCap, bool render)
 
 void FPSCounter::DeInit()
 {
-    if (!b_init)
-    {
-        IMLOGA("FPS.log", ERR, "FPS Counter not initialised. ");
-    }
-    else
-    {
-        int averageFPS = static_cast<int>(m_totalFrames / m_totalFrameCounts);
-        IMLOGA("FPS.log", INFO, "High: %i Low: %i Average: %i", (int)m_rawFPS_high, (int)m_rawFPS_low, averageFPS);
-    }
+    Profiler::Get()->AddFrameData({ m_rawFPS_high, m_rawFPS_high, 
+        b_init ? (m_totalFrames / m_totalFrameCounts) : 0.f });// hot
 
     delete[] m_frameTimes;
     delete m_timer;
