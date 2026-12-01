@@ -53,13 +53,10 @@ void Profiler::LogFunctionMap()
 
 void Profiler::LogFrameStats()
 {
-	if (m_frameData == 0.f)
-	{
-		IMLOGA("FPS.log", ERR, "FPS Counter not initialised. ");
-		return;
-	}
-
-	IMLOGA("FPS.log", INFO, "High: %i Low: %i Average: %i ", (int)m_frameData.high, (int)m_frameData.low, (int)m_frameData.average);
+	(m_frameData == 0.f) ?
+			IMLOGA("FPS.log", ERR, "FPS Counter not initialised. ") 
+		:	IMLOGA("FPS.log", INFO, "High: %i Low: %i Average: %i ", 
+					(int)m_frameData.high, (int)m_frameData.low, (int)m_frameData.average);
 }
 
 void Profiler::DeInit()
