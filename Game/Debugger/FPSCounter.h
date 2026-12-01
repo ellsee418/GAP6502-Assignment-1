@@ -2,30 +2,38 @@
 #include "Timer.h"
 
 
-static class FPSCounter
+class FPSCounter
 {
 public:
-	FPSCounter();
-	~FPSCounter();
+    ~FPSCounter();
+    static FPSCounter* Get();
 
-	static void Init(bool render);
-	static void DeInit();
-	static const Timer& GetTimer();
-	static const bool& ShouldRender();
-	static const int& GetFPS();
-	static void Tick();
-	static void Update();
+    void Init(const unsigned int& frameRate, bool render);
+    void DeInit();
+    const Timer& GetTimer();
+    const bool& ShouldRender();
+    const int& GetFPS();
+    void Tick();
+    void Update();
+
+    FPSCounter(const FPSCounter&) = delete;
+    FPSCounter& operator=(const FPSCounter&) = delete;
 private:
-	static Timer* m_timer;
-	static float s_FPS;
-	static float s_FPS_high;
-	static float s_FPS_low;
-	static bool b_render;
-	static bool b_init;
+    FPSCounter();
+    static FPSCounter* sInstance;
 
-	static int s_totalFrameCounts;
-	static int s_totalFrames;
-protected:
+    Timer* m_timer;
+    float m_rawFPS;
+    float m_rawFPS_high;
+    float m_rawFPS_low;
+    float m_smoothFPS;// not implemented
+    bool b_render;
+    bool b_init;
 
+    int m_totalFrameCounts;
+    int m_totalFrames;
+    unsigned int m_frameRate;
+    int* m_frameTimes;
+    int m_frameIdx;
 };
 

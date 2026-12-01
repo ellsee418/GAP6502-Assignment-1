@@ -15,18 +15,18 @@ void Profiler::Init()
 	m_funcMap = new std::unordered_multimap<const char*, nano>();
 }
 
-void Profiler::LogMap()
+void Profiler::LogFunctionMap()
 {
 	if (m_funcMap->empty()) return;
 
 	LOGC(SYSTEM, "[Profiler] Logging functions measured with ScopeTimer:\n");
 	m_funcMap->insert({ "end", nano(0)});// to make loop work
-	using pair = const std::pair<const char*, nano>&;
 
 	std::string lastKey = "";
 	size_t count = 0;
 	nano amount = nano(0);
 	nano high = nano(0), low = nano(INT_MAX);
+	using pair = const std::pair<const char*, nano>&;
 	for (pair it : *m_funcMap)
 	{
 		if (lastKey == "") lastKey = it.first;
@@ -53,7 +53,7 @@ void Profiler::LogMap()
 
 void Profiler::DeInit()
 {
-	LogMap();
+	LogFunctionMap();
 	delete m_funcMap;
 	delete sInstance;
 }

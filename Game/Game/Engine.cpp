@@ -20,7 +20,7 @@ Engine::Engine()
 {
 	LOGA(SYSTEM, "[Engine] Created Instance.");
 	InitRand();
-	FPSCounter::Init(true);
+	FPSCounter::Get()->Init(FRAME_RATE, true);
 	Profiler::Get();
 	m_gameState->Enter();
 }
@@ -83,7 +83,7 @@ void Engine::DeInit()
 	UIManager::Get()->DeInit();
 	Renderer::Get()->DeInit();
 	InputManager::Get()->DeInit();
-	FPSCounter::DeInit();
+	FPSCounter::Get()->DeInit();
 	Profiler::Get()->DeInit();
 	LOGA(SYSTEM, "[Engine] Cleaning up...");
 	delete m_gameState;
@@ -96,7 +96,7 @@ void Engine::Update()
 	{
 		if (HandleGameState()) break;
 		m_gameState->Update();
-		FPSCounter::Update();
+		FPSCounter::Get()->Update();
 		m_endGame = EventManager::PollEvents(Renderer::Get()->Window());
 	}
 	DeInit();

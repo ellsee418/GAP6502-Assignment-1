@@ -22,7 +22,7 @@ protected:
 	static Profiler* sInstance;
 private:
 	void Init();
-	void LogMap();
+	void LogFunctionMap();
 
 	static std::unordered_multimap<const char*, std::chrono::nanoseconds>* m_funcMap;
 };
