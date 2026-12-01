@@ -34,7 +34,7 @@ void Profiler::LogFunctionMap()
 		{
 			nano average = amount / count;
 
-			IMLOGA("func.log", INFO, "Function: '%s()' Freq: %d. Duration: %d High: %d ns Low: %d ns Average: %d ns. "
+			IMLOGA("func.log", INFO, "Function: '%s()' Freq: %d. Duration: High: %d ns Low: %d ns Average: %d ns. "
 				, lastKey.c_str(), count, high.count(), low.count(), average.count());
 			count = 0;
 			amount = nano(0);
