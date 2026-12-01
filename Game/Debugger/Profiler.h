@@ -24,9 +24,9 @@ protected:
 private:
 	struct FPS_Data
 	{
-		float high = 0;
-		float low = 0;
-		float average = 0;
+		float high = 0.f;
+		float low = 0.f;
+		float average = 0.f;
 		bool operator==(const float& n)
 		{
 			return (high == n &&

@@ -5,6 +5,7 @@
 
 
 
+
 int main(int argc, char* argv[])
 {
 	MemoryManager::Get();
@@ -17,7 +18,6 @@ int main(int argc, char* argv[])
 
 // TODO:
 // sampling profiler **
-// smoothed FPS counter
 // memory profiler - move some of MM functionality into profiler *
 //		- Where it is stored
 //		- How long it exists

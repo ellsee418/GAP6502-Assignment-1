@@ -54,13 +54,26 @@ void MemoryManager::Reset()
 
 void MemoryManager::CleanUp()
 {
-	LOGA(SYSTEM, "[MemoryManager] Initiating Clean Up...");
+	LOGA(SYSTEM, "[MemoryManager] Initiating Clean Up... ");
+	LOGA(SYSTEM, "[MemoryManager] Cleaning slabs... ");
 	for (size_t i = 0; i < sNumSlabs; ++i)
 	{
 		Slab& slab = m_slabs[i];
 		free(slab.start);
 		slab.start = nullptr;
+		LOGA(INFO, "[MemoryManager] Slab %zu cleaned. ", i);
+
 	}
+	LOGA(SUCCESS, "[MemoryManager] Slabs successfully cleaned up. ");
+
+	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
+
+	for (size_t i = 0; i < m_heapObjects.Size(); ++i)
+		HeapDeallocate(m_heapObjects[i].value, m_heapObjects[i].header);
+	m_heapObjects.Clear();
+
+
+	LOGA(SUCCESS, "[MemoryManager] Heap successfully cleaned up. ");
 	LOGA(SUCCESS, "[MemoryManager] Finalised Clean Up.");
 }
 
@@ -118,6 +131,7 @@ void MemoryManager::AllocateSlab(const size_t& slabIndex)
 inline void* MemoryManager::Allocate(const size_t size)
 {
 	if (size == 0) return nullptr;
+	MemoryManager::Get()->s_allocationCount++;
 
 	size_t slabIdx = 0;
 	for (slabIdx; slabIdx < sNumSlabs; ++slabIdx)
@@ -159,6 +173,7 @@ inline void* MemoryManager::HeapAllocate(const size_t& size)
 
 	void* value = reinterpret_cast<byte*>(header) + HEADER_SIZE;
 	LOGF(INFO, "Allocate: Heap Allocation\nHeader:\nSize: %zu Addr: %p\nObj:\nSize: %zu Addr: %p\n", HEADER_SIZE, (void*)header, size, (void*)value);
+	m_heapObjects.PushBack({header, value});
 	return value;
 }
 
@@ -168,11 +183,14 @@ inline void MemoryManager::Deallocate(void* deleted)
 	MetaData* header = reinterpret_cast<MetaData*>(
 		reinterpret_cast<byte*>(deleted) - HEADER_SIZE);
 	if (!header) return;
+
 	if (header->isFree)
 	{
 		LOGF(ERR, "Error trying to free %p. Memory has already been deallocated.\n", header);
 		return;
 	}
+
+	MemoryManager::Get()->s_deallocationCount++;
 	if (!header->slab) return HeapDeallocate(deleted, header);
 
 	Slab& slab = *header->slab;
@@ -187,7 +205,9 @@ inline void MemoryManager::Deallocate(void* deleted)
 inline void MemoryManager::HeapDeallocate(void* deleted, MetaData* header)
 {
 	LOGF(INFO, "Deallocate: Heap Deallocation\nHeader:\nSize: %zu Addr: %p\nObj:\nSize: %zu Addr: %p\n", HEADER_SIZE, (void*)header, header->objSize, (void*)deleted);
-	if(header)
+	//m_heapObjects.Remove({ header, deleted });
+	LOGC(ERR, "%i", (int)m_heapObjects.Remove({ header, deleted }));
+	if (header)
 		free(header);
 	header = nullptr;
 	return;
@@ -196,26 +216,20 @@ inline void MemoryManager::HeapDeallocate(void* deleted, MetaData* header)
 // GLOBAL
 void* operator new (size_t size)
 {
-	LOGF(INFO, "Allocate called. size: %zu\n", size);
-	MemoryManager::s_allocationCount++;
 	return MemoryManager::Get()->Allocate(size);
 }
 
 void* operator new[](size_t size)
 {
-	LOGF(INFO, "Allocate[] called. size: %zu\n", size);
 	return operator new(size);
 }
 
 void operator delete(void* ptrToDelete)
 {
-	LOGF(INFO, "Deallocate called. ptr: %p\n", ptrToDelete);
-	MemoryManager::s_deallocationCount++;
 	MemoryManager::Get()->Deallocate(ptrToDelete);
 }
 
 void operator delete[](void* ptrToDelete)
 {
-	LOGF(INFO, "Deallocate[] called. ptr: %p\n", ptrToDelete);
 	operator delete(ptrToDelete);
 }

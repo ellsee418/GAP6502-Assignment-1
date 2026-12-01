@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <stdio.h>
+#include "dtl.h"
 
 using byte = unsigned char;
 
@@ -44,6 +45,11 @@ private:
 		byte* end;
 		MetaData* freeStore;
 	};
+	struct Object
+	{
+		MetaData* header;
+		void* value;
+	};
 
 	void AllocateSlab(const size_t& slabIndex);
 	void* HeapAllocate(const size_t& size);
@@ -54,4 +60,5 @@ private:
 
 	Slab m_slabs[sNumSlabs];
 	static const size_t HEADER_SIZE = sizeof(MetaData);
+	dtl::vector<Object> m_heapObjects;
 };
