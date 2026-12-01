@@ -18,7 +18,7 @@ Engine* Engine::sInstance = nullptr;
 Engine::Engine() 
 	: m_gameState(new Menu)
 {
-	LOGA(SYSTEM, "[Engine] Create Instance.");
+	LOGA(SYSTEM, "[Engine] Created Instance.");
 	InitRand();
 	FPSCounter::Init(true);
 	Profiler::Get();
