@@ -59,7 +59,7 @@ namespace dtl
 		int FindIdx(const T& obj) const// returns index of obj if found, -1 if not
 		{
 			for (size_t i = 0; i < m_size; ++i)
-				if (&m_array[i] == &obj) return i;
+				if (m_array[i] == obj) return i;
 
 			return -1;
 		}

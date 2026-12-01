@@ -37,7 +37,7 @@ void MemoryManager::Init()
 
 void MemoryManager::DeInit()
 {
-	LOGA(INFO, "[Memory Manager] Total allocations: %zu\n[Memory Manager] Total deallocations: %zu", s_allocationCount, s_deallocationCount);
+	LOGA(INFO, "[Memory Manager] Total allocations: %zu\n[Memory Manager] Total deallocations: %zu ", s_allocationCount, s_deallocationCount);
 	s_allocationCount = 0; s_deallocationCount = 0;
 	CleanUp();
 	free(sInstance);
@@ -66,15 +66,21 @@ void MemoryManager::CleanUp()
 	}
 	LOGA(SUCCESS, "[MemoryManager] Slabs successfully cleaned up. ");
 
-	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
+	CleanUpMemoryLeaks();
 
-	for (size_t i = 0; i < m_heapObjects.Size(); ++i)
-		HeapDeallocate(m_heapObjects[i].value, m_heapObjects[i].header);
-	m_heapObjects.Clear();
-
-
-	LOGA(SUCCESS, "[MemoryManager] Heap successfully cleaned up. ");
 	LOGA(SUCCESS, "[MemoryManager] Finalised Clean Up.");
+}
+
+void MemoryManager::CleanUpMemoryLeaks()
+{
+	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
+	for (size_t i = 0; i < m_heapObjects.Size(); ++i)
+	{
+		LOGA(INFO, "[MemoryManager] Heap Object: %p Header: %p cleaned. ", i);
+		HeapDeallocate(m_heapObjects[i].value, m_heapObjects[i].header);
+	}
+	m_heapObjects.Clear();
+	LOGA(SUCCESS, "[MemoryManager] Heap successfully cleaned up. ");
 }
 
 MemoryManager* MemoryManager::Get()
@@ -205,8 +211,7 @@ inline void MemoryManager::Deallocate(void* deleted)
 inline void MemoryManager::HeapDeallocate(void* deleted, MetaData* header)
 {
 	LOGF(INFO, "Deallocate: Heap Deallocation\nHeader:\nSize: %zu Addr: %p\nObj:\nSize: %zu Addr: %p\n", HEADER_SIZE, (void*)header, header->objSize, (void*)deleted);
-	//m_heapObjects.Remove({ header, deleted });
-	LOGC(ERR, "%i", (int)m_heapObjects.Remove({ header, deleted }));
+	m_heapObjects.Remove({ header, deleted });
 	if (header)
 		free(header);
 	header = nullptr;

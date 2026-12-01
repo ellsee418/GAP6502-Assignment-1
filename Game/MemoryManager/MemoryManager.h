@@ -45,10 +45,15 @@ private:
 		byte* end;
 		MetaData* freeStore;
 	};
-	struct Object
+	struct Object// could store more info, probably should
 	{
 		MetaData* header;
 		void* value;
+		bool operator==(const Object& other)
+		{
+			return (value == other.value &&
+					header == other.header);
+		}
 	};
 
 	void AllocateSlab(const size_t& slabIndex);
@@ -57,6 +62,7 @@ private:
 
 	void Init();
 	void CleanUp();
+	void CleanUpMemoryLeaks();
 
 	Slab m_slabs[sNumSlabs];
 	static const size_t HEADER_SIZE = sizeof(MetaData);
