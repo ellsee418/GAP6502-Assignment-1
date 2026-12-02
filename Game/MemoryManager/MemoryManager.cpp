@@ -38,8 +38,8 @@ void MemoryManager::Init()
 void MemoryManager::DeInit()
 {
 	LOGA(INFO, "[Memory Manager] Total allocations: %zu\n[Memory Manager] Total deallocations: %zu ", s_allocationCount, s_deallocationCount);
-	s_allocationCount = 0; s_deallocationCount = 0;
 	CleanUp();
+	s_allocationCount = 0; s_deallocationCount = 0;
 	free(sInstance);
 	sInstance = nullptr;
 }
@@ -74,12 +74,18 @@ void MemoryManager::CleanUp()
 void MemoryManager::CleanUpMemoryLeaks()
 {
 	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
+
+	size_t leak = s_allocationCount - s_deallocationCount;
+	LOGA(WARNING, "[MemoryManager] Memory Leaks: %zu", leak);
 	for (size_t i = 0; i < m_heapObjects.Size(); ++i)
 	{
 		LOGA(INFO, "[MemoryManager] Heap Object: %p Header: %p cleaned. ", m_heapObjects[i].header, m_heapObjects[i].value);
 		HeapDeallocate(m_heapObjects[i].value, m_heapObjects[i].header);
 	}
 	m_heapObjects.Clear();
+	LogType leakQuestionMark = leak == 0 ? ERR : SUCCESS;
+	LOGA(leakQuestionMark, "[MemoryManager] Memory Leaks: %zu\n ", (s_allocationCount - s_deallocationCount));
+
 	LOGA(SUCCESS, "[MemoryManager] Heap successfully cleaned up. ");
 }
 
@@ -137,7 +143,6 @@ void MemoryManager::AllocateSlab(const size_t& slabIndex)
 inline void* MemoryManager::Allocate(const size_t size)
 {
 	if (size == 0) return nullptr;
-	MemoryManager::Get()->s_allocationCount++;
 
 	size_t slabIdx = 0;
 	for (slabIdx; slabIdx < sNumSlabs; ++slabIdx)
@@ -151,6 +156,7 @@ inline void* MemoryManager::Allocate(const size_t size)
 
 	if (slabIdx == sNumSlabs 
 		|| !slab.freeStore) return HeapAllocate(size);
+	s_allocationCount++;
 
 	MetaData* header = slab.freeStore;
 	slab.freeStore = header->next;
@@ -180,6 +186,7 @@ inline void* MemoryManager::HeapAllocate(const size_t& size)
 	void* value = reinterpret_cast<byte*>(header) + HEADER_SIZE;
 	LOGF(INFO, "Allocate: Heap Allocation\nHeader:\nSize: %zu Addr: %p\nObj:\nSize: %zu Addr: %p\n", HEADER_SIZE, (void*)header, size, (void*)value);
 	m_heapObjects.PushBack({header, value});
+	s_allocationCount++;
 	return value;
 }
 
@@ -196,8 +203,8 @@ inline void MemoryManager::Deallocate(void* deleted)
 		return;
 	}
 
-	MemoryManager::Get()->s_deallocationCount++;
 	if (!header->slab) return HeapDeallocate(deleted, header);
+	s_deallocationCount++;
 
 	Slab& slab = *header->slab;
 
@@ -214,6 +221,7 @@ inline void MemoryManager::HeapDeallocate(void* deleted, MetaData* header)
 	m_heapObjects.Remove({ header, deleted });
 	if (header)
 		free(header);
+	s_deallocationCount++;
 	header = nullptr;
 	return;
 }

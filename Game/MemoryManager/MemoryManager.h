@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <stdio.h>
-#include "dtl.h"
+#include "dtl.hpp"
 
 using byte = unsigned char;
 

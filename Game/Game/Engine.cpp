@@ -55,6 +55,7 @@ bool Engine::HandleGameState()
 
 void Engine::ChangeState(IState* newState)
 {
+	_SCOPE_TIMER;
 	if (m_gameState == newState)
 		return;
 	IState* temp = m_gameState;
@@ -63,7 +64,6 @@ void Engine::ChangeState(IState* newState)
 	m_gameState->Enter();
 	if (temp != nullptr)
 		delete temp;
-
 }
 
 Engine* Engine::Get()

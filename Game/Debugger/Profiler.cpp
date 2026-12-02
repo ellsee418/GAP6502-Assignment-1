@@ -18,7 +18,6 @@ void Profiler::Init()
 void Profiler::LogFunctionMap()
 {
 	if (m_funcMap->empty()) return;
-
 	LOGC(SYSTEM, "[Profiler] Logging functions measured with ScopeTimer:\n");
 	m_funcMap->insert({ "end", nano(0)});// to make loop work
 
@@ -34,7 +33,7 @@ void Profiler::LogFunctionMap()
 		{
 			nano average = amount / count;
 
-			IMLOGA("func.log", INFO, "Function: '%s()' Freq: %d. Duration: High: %d ns Low: %d ns Average: %d ns. "
+			IMLOGA("func.log", INFO, "'%s' Freq: %d. Duration: High: %d ns Low: %d ns Average: %d ns. "
 				, lastKey.c_str(), count, high.count(), low.count(), average.count());
 			count = 0;
 			amount = nano(0);

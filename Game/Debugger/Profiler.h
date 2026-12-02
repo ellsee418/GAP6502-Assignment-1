@@ -47,7 +47,7 @@ private:
 // instrumental
 class ScopeTimer
 {
-#define _SCOPE_TIMER ScopeTimer st_##__LINE__(__func__)// st_##__LINE__ -> name based on line num to ensure different names.
+#define _SCOPE_TIMER ScopeTimer st_##__LINE__(__FUNCSIG__)// st_##__LINE__ -> name based on line num to ensure different names.
 public:
 	ScopeTimer(const char* func);
 	~ScopeTimer();

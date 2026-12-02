@@ -91,7 +91,6 @@ void Logger::ImmediateLogToFileAlways(const char* fileName, const LogType& type,
 	}
 
 
-	//bool exists = (_access(path, 00) == 0);// returns 0 if exists
 	FILE* file = fopen(path, "ab");
 
 	if (!file)

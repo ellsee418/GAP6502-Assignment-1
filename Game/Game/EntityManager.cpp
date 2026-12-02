@@ -35,7 +35,6 @@ void EntityManager::Update()
 
 void EntityManager::AddEntity(IEntity* entity)
 {
-	_SCOPE_TIMER;
 	m_entities.push_back(entity);
 }
 

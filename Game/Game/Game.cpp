@@ -53,6 +53,7 @@ void Game::Exit()
 
 StateResult Game::Update()
 {
+	_SCOPE_TIMER;
 	StateResult result;
 	if (Continued(result, HandleStates()))
 		EntityManager::Get()->Update();

@@ -47,8 +47,8 @@
     <ClInclude Include="FPSCounter.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="dtl.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="dtl.hpp">
+      <Filter>Source Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

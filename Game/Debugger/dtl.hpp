@@ -74,7 +74,7 @@ namespace dtl
 			T* newArray = static_cast<T*>(malloc(m_capacity * sizeof(T)));
 
 			for (size_t i = 0; i < m_size; i++)
-				newArray[i] = m_array[i];
+				newArray[i] = m_array[i];//memmove
 
 			free(m_array);
 			m_array = newArray;
