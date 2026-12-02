@@ -85,5 +85,28 @@ namespace dtl
 		size_t m_size = 0;
 	};
 
+	template<typename T>
+	class alloc
+	{
+	public:
+		using value_type = T;
+		alloc() = default;
+
+		template<typename U>
+		alloc(const alloc<U>& t) { };
+
+		bool operator==(const T&) { return true; }
+		bool operator!=(const T&) { return false; }
+
+		T* allocate(size_t n)
+		{
+			return reinterpret_cast<T*>(malloc(sizeof(T) * n));
+		}
+		void deallocate(T* deleted, size_t size)
+		{
+			free(deleted);
+		}
+	};
 }
+
 

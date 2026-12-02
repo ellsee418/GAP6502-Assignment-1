@@ -12,6 +12,7 @@
 #include "UIManager.h"
 #include "InputManager.h"
 #include "Profiler.h"
+#include "ScopeTimer.h"
 
 Engine* Engine::sInstance = nullptr;
 
@@ -31,6 +32,7 @@ Engine::~Engine()
 
 bool Engine::HandleGameState()
 {
+	_SCOPE_TIMER;
 	StateResult checkState = m_gameState->Update();
 
 	switch (checkState)

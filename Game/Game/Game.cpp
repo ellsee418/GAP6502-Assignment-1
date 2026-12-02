@@ -6,6 +6,7 @@
 #include "common.h"
 #include "Player.h"
 #include "Enemy.h"
+#include "ScopeTimer.h"
 
 Game::Game()
 	: m_player(nullptr), m_score(0)

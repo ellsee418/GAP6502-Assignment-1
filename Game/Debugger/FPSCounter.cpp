@@ -33,7 +33,7 @@ void FPSCounter::DeInit()
 {
     if (m_rawFPS_low == INT_MAX) m_rawFPS_low = 0.f;
     Profiler::Get()->AddFrameData({ m_rawFPS_high, m_rawFPS_low,
-        b_init ? (m_totalFrames / m_totalFrameCounts) : 0.f });// hot
+        b_init ? (m_totalFrames / m_totalFrameCounts) : 0.f });
 
     delete[] m_frameTimes;
     delete m_timer;

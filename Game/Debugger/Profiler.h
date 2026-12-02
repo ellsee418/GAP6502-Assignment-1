@@ -1,7 +1,9 @@
 #pragma once
 #include "Logger.h"
 #include <unordered_map>// profiler
-#include <chrono>// scopetimer
+#include <chrono>
+#include "dtl.hpp"
+using nano = std::chrono::nanoseconds;
 
 class Profiler
 {
@@ -39,23 +41,13 @@ private:
 	void LogFunctionMap();
 	void LogFrameStats();
 
-	static std::unordered_multimap<const char*, std::chrono::nanoseconds>* m_funcMap;
+	using nanoMultiMap = std::unordered_multimap<const char*, nano, std::hash<const char*>, std::equal_to<const char*>, dtl::alloc<std::pair<const char* const, nano>>>;
+	static nanoMultiMap* m_funcMap;
 	FPS_Data m_frameData;
 };
 
 
-// instrumental
-class ScopeTimer
-{
-#define _SCOPE_TIMER ScopeTimer st_##__LINE__(__FUNCSIG__)// st_##__LINE__ -> name based on line num to ensure different names.
-public:
-	ScopeTimer(const char* func);
-	~ScopeTimer();
-private:
-	const char* m_funcName;
-	std::chrono::time_point<std::chrono::high_resolution_clock> m_start;
-	std::chrono::high_resolution_clock::duration m_elapsed;
-};
+
 
 //https://stackoverflow.com/questions/700097/memory-allocation-profiling-in-c
 // add as base class to any object for instance stats

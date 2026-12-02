@@ -18,7 +18,6 @@ int main(int argc, char* argv[])
 }
 
 // TODO:
-// sampling profiler **
 // memory profiler - move some of MM functionality into profiler *
 //		- Where it is stored
 //		- How long it exists
@@ -26,8 +25,8 @@ int main(int argc, char* argv[])
 //		- Leaked memory
 // make release build work
 // 
+// de/allocation size in bytes
 
 
 // Optimisations:
 // CleanUpMemoryLeaks() in MM 
-//

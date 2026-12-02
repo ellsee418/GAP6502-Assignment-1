@@ -3,6 +3,7 @@
 #include "Renderer.h"
 #include "Entity.h"
 #include "Projectile.h"
+#include "ScopeTimer.h"
 
 
 EntityManager* EntityManager::sInstance = nullptr;

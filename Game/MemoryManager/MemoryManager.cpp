@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <memory>
 
-
 #ifdef TEST
 #define SLAB_SIZE 512 * 1024 // val * KB
 #else

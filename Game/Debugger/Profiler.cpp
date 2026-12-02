@@ -1,8 +1,7 @@
 #include "Profiler.h"
-using nano = std::chrono::nanoseconds;
 
 Profiler* Profiler::sInstance = nullptr;
-std::unordered_multimap<const char*, nano>* Profiler::m_funcMap = nullptr;
+Profiler::nanoMultiMap* Profiler::m_funcMap = nullptr;
 
 
 Profiler::Profiler()
@@ -12,7 +11,7 @@ Profiler::Profiler()
 
 void Profiler::Init()
 {
-	m_funcMap = new std::unordered_multimap<const char*, nano>();
+	m_funcMap = new nanoMultiMap();
 }
 
 void Profiler::LogFunctionMap()
@@ -83,19 +82,4 @@ void Profiler::AddFuncToMap(const char* funcName, const nano& lifetime)
 	m_funcMap->insert({funcName, lifetime});
 }
 
-
-
-
-
-ScopeTimer::ScopeTimer(const char* funcName)
-	: m_funcName(funcName), m_elapsed(0)
-{
-	m_start = std::chrono::high_resolution_clock::now();
-}
-
-ScopeTimer::~ScopeTimer()
-{
-	m_elapsed = std::chrono::high_resolution_clock::now() - m_start;
-	Profiler::Get()->AddFuncToMap(m_funcName, std::chrono::duration_cast<nano>(m_elapsed));
-}
 
