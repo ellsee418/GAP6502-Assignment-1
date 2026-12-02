@@ -76,7 +76,7 @@ void MemoryManager::CleanUpMemoryLeaks()
 	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
 	for (size_t i = 0; i < m_heapObjects.Size(); ++i)
 	{
-		LOGA(INFO, "[MemoryManager] Heap Object: %p Header: %p cleaned. ", i);
+		LOGA(INFO, "[MemoryManager] Heap Object: %p Header: %p cleaned. ", m_heapObjects[i].header, m_heapObjects[i].value);
 		HeapDeallocate(m_heapObjects[i].value, m_heapObjects[i].header);
 	}
 	m_heapObjects.Clear();

@@ -45,11 +45,12 @@ private:
 		byte* end;
 		MetaData* freeStore;
 	};
-	struct Object// could store more info, probably should
+	struct HeapObject// could store more info
 	{
 		MetaData* header;
 		void* value;
-		bool operator==(const Object& other)
+		
+		bool operator==(const HeapObject& other)
 		{
 			return (value == other.value &&
 					header == other.header);
@@ -66,5 +67,5 @@ private:
 
 	Slab m_slabs[sNumSlabs];
 	static const size_t HEADER_SIZE = sizeof(MetaData);
-	dtl::vector<Object> m_heapObjects;
+	dtl::vector<HeapObject> m_heapObjects;
 };
