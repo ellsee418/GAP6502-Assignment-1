@@ -63,6 +63,7 @@ private:
 template<class T>
 class InstanceCount
 {
+#ifdef _DEBUG
 	static int s_currentInstanceCount;
 	static int s_totalInstanceCount;
 	static bool s_hasPrinted;
@@ -87,6 +88,7 @@ public:
 		IMLOGA("instanceCount.log", SYSTEM, " %d total instances of %s, %d bytes total. ", s_totalInstanceCount, typeid(T).name(), (sizeof(T) * s_totalInstanceCount));
 		s_hasPrinted = true;
 	}
+#endif
 };
 
 template<class T>

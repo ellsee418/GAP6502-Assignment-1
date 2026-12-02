@@ -76,15 +76,21 @@ void MemoryManager::CleanUpMemoryLeaks()
 	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
 
 	size_t leak = s_allocationCount - s_deallocationCount;
-	LOGA(WARNING, "[MemoryManager] Memory Leaks: %zu", leak);
+	LogType leakQuestionMark = leak == 0 ? SUCCESS : WARNING;
+	LOGA(leakQuestionMark, "[MemoryManager] Unreleased Allocations: %zu", leak);
 	for (size_t i = 0; i < m_heapObjects.Size(); ++i)
 	{
 		LOGA(INFO, "[MemoryManager] Heap Object: %p Header: %p cleaned. ", m_heapObjects[i].header, m_heapObjects[i].value);
 		HeapDeallocate(m_heapObjects[i].value, m_heapObjects[i].header);
 	}
 	m_heapObjects.Clear();
-	LogType leakQuestionMark = leak == 0 ? ERR : SUCCESS;
-	LOGA(leakQuestionMark, "[MemoryManager] Memory Leaks: %zu\n ", (s_allocationCount - s_deallocationCount));
+
+	if (leak)
+	{
+		leak = s_allocationCount - s_deallocationCount;
+		leakQuestionMark = leak == 0 ? SUCCESS : ERR;
+		LOGA(leakQuestionMark, "[MemoryManager] Unreleased Allocations: %zu ", leak);
+	}
 
 	LOGA(SUCCESS, "[MemoryManager] Heap successfully cleaned up. ");
 }
