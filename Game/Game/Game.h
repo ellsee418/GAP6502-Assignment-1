@@ -16,7 +16,6 @@ public:
 
 	void Init();
 	StateResult HandleStates();
-	static bool Continued(StateResult& out, StateResult r);
 
 protected:
 	Player* m_player;

@@ -9,7 +9,7 @@
 int main(int argc, char* argv[])
 {
 	MemoryManager::Get();
-	int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(523));
+	int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(129));// intential leak to track MM cleanup
 	Engine::Get()->Run();
 	MemoryManager::Get()->DeInit();
 	// DeInit() logger
@@ -30,3 +30,12 @@ int main(int argc, char* argv[])
 
 // Optimisations:
 // CleanUpMemoryLeaks() in MM 
+
+//report:
+/*
+- i saw that RenderGame was by far the longest to execute. i refactored the text objs into members and stored entity shapes
+	as their own members. this managed to bring down the highs but not the lows or average. from this i inferred that the bottleneck
+	is else where. i wonder where man fuck.
+- handle entities was called as often as RenderGame so i looked there first and optimised the collisions checks to not double check pairs but this didnt affect RenderGame.
+- Game::Update has same frequency so i look there now
+*/
