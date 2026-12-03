@@ -63,5 +63,5 @@ protected:
 #define LOGF(x, y, ...)
 #define LOGA(x, y, ...)
 #define LOGC(x, y, ...)
-#define IMLOGA(x, y,z, ...)
+#define IMLOGA(x, y,z, ...) 0
 #endif

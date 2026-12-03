@@ -59,34 +59,45 @@ class InstanceCount
 	static int s_currentInstanceCount;
 	static int s_totalInstanceCount;
 	static bool s_hasPrinted;
+#endif
 public:
+#ifdef _DEBUG
 	InstanceCount() { s_currentInstanceCount++; s_totalInstanceCount++;  }
 	~InstanceCount() { s_currentInstanceCount--; }
+#endif
 	static void Reset()
 	{
+#ifdef _DEBUG
+
 		s_currentInstanceCount = 0;
 		s_totalInstanceCount = 0;
 		s_hasPrinted = false;
+#endif
 	}
 	
 	static void PrintCurrent()
 	{
+#ifdef _DEBUG
 		LOGA(INFO, "%d current instances of %s, %d bytes each.\n", s_currentInstanceCount, typeid(T).name(), sizeof(T));
+#endif
 	}
 	static void PrintTotal()
 	{
+#ifdef _DEBUG
 		if (s_hasPrinted) return;
 
 		IMLOGA("instanceCount.log", SYSTEM, " %d total instances of %s, %d bytes total. ", s_totalInstanceCount, typeid(T).name(), (sizeof(T) * s_totalInstanceCount));
 		s_hasPrinted = true;
-	}
 #endif
+	}
 };
 
+#ifdef _DEBUG
 template<class T>
 int InstanceCount<T>::s_currentInstanceCount = 0;
 template<class T>
 int InstanceCount<T>::s_totalInstanceCount = 0;
 template<class T>
 bool InstanceCount<T>::s_hasPrinted = false;
+#endif
 

@@ -11,9 +11,9 @@ public:
 	void Init();
 	void DeInit();
 
-	void Render(std::vector<IEntity*>& vec);
-	void Render(sf::Text& txt, int score);
-	void Render(std::vector<Button*>& vec, sf::Font font);
+	void RenderGame(std::vector<IEntity*>& vec);
+	void RenderGameOver(sf::Text& txt, int score);
+	void RenderMenu(std::vector<Button*>& vec, sf::Font font);
 	void RenderFPS();
 
 

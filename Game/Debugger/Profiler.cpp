@@ -18,7 +18,7 @@ void Profiler::LogFunctionMap()
 {
 	if (m_funcMap->empty()) return;
 	LOGC(SYSTEM, "[Profiler] Logging functions measured with ScopeTimer:\n");
-	m_funcMap->insert({ "end", nano(0)});// to make loop work
+	m_funcMap->insert({ "end", nano(0)});
 
 	std::string lastKey = "";
 	size_t count = 0;

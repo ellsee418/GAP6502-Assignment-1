@@ -9,7 +9,7 @@
 int main(int argc, char* argv[])
 {
 	MemoryManager::Get();
-	//int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(523));
+	int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(523));
 	Engine::Get()->Run();
 	MemoryManager::Get()->DeInit();
 	// DeInit() logger

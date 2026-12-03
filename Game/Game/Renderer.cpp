@@ -5,6 +5,7 @@
 #include "Button.h"
 #include "Logger.h"
 #include "FPSCounter.h"
+#include "ScopeTimer.h"
 
 Renderer* Renderer::sInstance = nullptr;
 
@@ -44,8 +45,9 @@ void Renderer::DeInit()
 	delete sInstance;
 }
 
-void Renderer::Render(std::vector<IEntity*>& vec)
+void Renderer::RenderGame(std::vector<IEntity*>& vec)
 {
+	_SCOPE_TIMER;
 	m_window->clear(sf::Color::Black);
 
 	for (int i = 0; i < vec.size(); ++i)
@@ -70,8 +72,9 @@ void Renderer::Render(std::vector<IEntity*>& vec)
 	m_window->display();
 }
 
-void Renderer::Render(sf::Text& txt, int score)
+void Renderer::RenderGameOver(sf::Text& txt, int score)
 {
+	_SCOPE_TIMER;
 	m_window->clear(sf::Color::Red);
 	m_window->draw(txt);
 
@@ -87,8 +90,9 @@ void Renderer::Render(sf::Text& txt, int score)
 	m_window->display();
 }
 
-void Renderer::Render(std::vector<Button*>& vec, sf::Font font)
+void Renderer::RenderMenu(std::vector<Button*>& vec, sf::Font font)
 {
+	_SCOPE_TIMER;
 	m_window->clear(sf::Color::Black);
 
 	sf::Text title("video game", font);

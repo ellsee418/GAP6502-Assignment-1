@@ -39,7 +39,7 @@ void GameOver::Exit()
 
 StateResult GameOver::Update()
 {
-	Renderer::Get()->Render(*m_text, m_score);
+	Renderer::Get()->RenderGameOver(*m_text, m_score);
 
 	if (InputManager::Get()->GetKeyDown(sf::Keyboard::R))
 		return StateResult::EStateGame;

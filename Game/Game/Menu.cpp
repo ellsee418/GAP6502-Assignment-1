@@ -17,7 +17,8 @@ Menu::~Menu()
 
 void Menu::Init()
 {
-	m_font.loadFromFile("Assets/Pong.ttf");
+	if (!m_font.loadFromFile("Assets/Pong.ttf"))
+		throw std::runtime_error("Cannot load font file.");
 
 	m_play = new Button(m_font, "Play", { 0.f,0.f });
 	m_quit = new Button(m_font, "Quit", { 0.f,0.f });
@@ -47,7 +48,7 @@ StateResult Menu::Update()
 	m_quit->Hover();
 
 
-	Renderer::Get()->Render(m_buttons, m_font);
+	Renderer::Get()->RenderMenu(m_buttons, m_font);
 
 
 	if (m_play->Clicked())
