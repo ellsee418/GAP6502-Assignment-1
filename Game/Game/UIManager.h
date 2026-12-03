@@ -21,7 +21,7 @@ public:
 
 	int GetPlayerHealth() const;
 
-	void UpdateInGameUI(sf::Text& scoreText, sf::Text& healthText, sf::Font& font);
+	void UpdateInGameUI(sf::Text& scoreText, sf::Text& healthText);
 	void UpdateGameOverUI(sf::Text& scoreText, sf::Text& highScoreText, sf::Font& font);
 
 
@@ -33,7 +33,7 @@ private:
 	UIManager(const UIManager&) = delete;
 	static UIManager* sInstance;
 
-	int m_score;
+	int m_score, m_lastScore, m_lastHealth;
 	Player* m_player;
 	int m_highScore;
 	const std::string m_highScorePath = "Score/highscore.txt";

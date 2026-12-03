@@ -2,6 +2,8 @@
 #include "common.h"
 #include <SFML/System/Vector2.hpp>
 #include <SFML/Graphics/Color.hpp>
+#include <SFML/Graphics/CircleShape.hpp>
+
 
 enum class EntityType {Entity, Character, Player, Enemy, Projectile};
 
@@ -20,6 +22,7 @@ public:
 	virtual int				Points() const = 0;
 
 	virtual sf::Vector2f	GetPosition() const = 0;
+	virtual sf::CircleShape& GetShape() = 0;
 	virtual void			SetPosition(sf::Vector2f pos) = 0;
 	virtual float			GetAngle() const = 0;
 	virtual void			SetAngle(float angle) = 0;
@@ -48,6 +51,7 @@ public:
 	virtual float			Size() const override;
 	virtual int				Points() const override;
 
+	virtual sf::CircleShape& GetShape() override;
 	virtual sf::Vector2f	GetPosition() const override;
 	virtual void			SetPosition(sf::Vector2f pos) override;
 	virtual float			GetAngle() const override;
@@ -69,4 +73,5 @@ protected:
 	int				m_points;
 	sf::Vector2f	m_velocity;
 	EntityType		m_type;
+	sf::CircleShape m_shape;
 };

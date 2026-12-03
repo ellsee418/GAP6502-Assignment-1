@@ -29,5 +29,8 @@ private:
 
 	sf::RenderWindow* m_window;
 	sf::Font m_font;
+	//game
+	sf::Text m_scoreText;
+	sf::Text m_healthText;
 };
 

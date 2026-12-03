@@ -10,11 +10,21 @@
 Renderer* Renderer::sInstance = nullptr;
 
 Renderer::Renderer(unsigned int width = WIN_WIDTH, unsigned int height = WIN_HEIGHT)
-	: m_window(nullptr)
+	: m_window(nullptr), m_scoreText(), m_healthText()
 {
 	LOGA(SYSTEM, "[Renderer] Created Instance.");
 	Init();
 	m_font.loadFromFile("Assets/Pong.ttf");
+
+	const float padding = 10.f;
+	m_scoreText.setFont(m_font);
+	m_scoreText.setString("Score: 0       ");// hacky but in the name of optimisation
+	m_scoreText.setPosition(WIN_WIDTH - m_scoreText.getGlobalBounds().width,
+		m_scoreText.getGlobalBounds().height);
+
+	m_healthText.setFont(m_font);
+	m_healthText.setPosition(padding,
+		m_healthText.getGlobalBounds().height + padding);
 }
 
 Renderer::~Renderer()
@@ -54,20 +64,15 @@ void Renderer::RenderGame(std::vector<IEntity*>& vec)
 	{
 		IEntity* e = vec[i];
 		if (!e->ShouldDraw()) continue;
-		sf::CircleShape shape(e->Size(), e->Points());
-		shape.setOrigin({ e->Size() , e->Size() });
+		sf::CircleShape& shape = e->GetShape();
 		shape.setPosition(e->GetPosition());
-		shape.setFillColor(e->GetColour());
 		shape.setRotation(e->GetAngle());
 		m_window->draw(shape);
 	}
+	UIManager::Get()->UpdateInGameUI(m_scoreText, m_healthText);
 
-	sf::Text scoreText;
-	sf::Text healthText;
-	UIManager::Get()->UpdateInGameUI(scoreText, healthText, m_font);
-
-	m_window->draw(scoreText);
-	m_window->draw(healthText);
+	m_window->draw(m_scoreText);
+	m_window->draw(m_healthText);
 	if (FPSCounter::Get()->ShouldRender()) RenderFPS();
 	m_window->display();
 }

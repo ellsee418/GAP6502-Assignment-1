@@ -3,6 +3,10 @@
 Entity::Entity(sf::Vector2f pos, sf::Color col, float size, int points, float angle)
 : m_active(true), m_colour(col), m_size(size), m_points(points), m_angle(angle), m_collides(true), m_velocity({0.f,0.f}), m_type(EntityType::Entity), m_draw(m_active)
 {
+    m_shape.setRadius(m_size);
+    m_shape.setPointCount(m_points);
+    m_shape.setOrigin({ m_size, m_size });
+    m_shape.setFillColor(m_colour);
 }
 
 void Entity::Update()
@@ -34,6 +38,11 @@ bool Entity::ShouldDraw() const
 EntityType Entity::Type() const
 {
     return m_type;
+}
+
+sf::CircleShape& Entity::GetShape()
+{
+    return m_shape;
 }
 
 sf::Vector2f Entity::GetPosition() const

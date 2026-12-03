@@ -52,18 +52,20 @@ void EntityManager::ResetEntities()
 void EntityManager::HandleEntities()
 {
 	_SCOPE_TIMER;
-	for (int i = 0 ; i < m_entities.size(); ++i)
+	size_t vecSize = m_entities.size();// cache size
+	for (size_t i = 0; i < vecSize; ++i)
 	{
 		IEntity* e = m_entities[i];
 		e->Update();
 		if (!e->Active()) continue;
 		HandleCollidingBounds(e);
 
-		for (int j = 0; j < m_entities.size(); ++j)
+		for (size_t j = 0; j + 1 < vecSize; ++j)// check pairs once -> a,b == b,a
 		{
 			IEntity* o = m_entities[j];
-			if (!e->Active() || !o->Active()) continue;
+			if (!o->Active()) continue;
 			HandleCollidingEntity(e, o);
+			if (!e->Active()) break;// skip rest of loop if dead
 		}
 	}
 	FreeDeadProjectiles();
