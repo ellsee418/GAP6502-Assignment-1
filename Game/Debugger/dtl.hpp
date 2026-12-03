@@ -1,5 +1,5 @@
 #pragma once
-#include <cstdlib>// i am not rewriting malloc 
+#include <cstdlib>
 #include <stdexcept>
 
 
@@ -8,7 +8,6 @@ namespace dtl
 {
 	template<typename T>
 	class vector
-	// remember when i said i didnt want to create a templated vector implementation?
 	{
 	public:
 		vector(size_t capacity = 0)
@@ -73,8 +72,7 @@ namespace dtl
 			(m_capacity == 0) ? m_capacity = 1 : m_capacity *= 2;
 			T* newArray = static_cast<T*>(malloc(m_capacity * sizeof(T)));
 
-			for (size_t i = 0; i < m_size; i++)
-				newArray[i] = m_array[i];//memmove
+			memmove(newArray, m_array, m_size * sizeof(T));
 
 			free(m_array);
 			m_array = newArray;
