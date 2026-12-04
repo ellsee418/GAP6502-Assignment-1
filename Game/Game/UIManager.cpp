@@ -123,14 +123,14 @@ void UIManager::UpdateGameOverUI(sf::Text& scoreText, sf::Text& highScoreText, s
     scoreText.setFont(font);
     scoreText.setString(scoreStr);
    
-    scoreText.setPosition(WIN_WIDTH / 2 - scoreText.getGlobalBounds().width / 2,
-        WIN_HEIGHT / 2 + scoreText.getGlobalBounds().height - padding);
+    scoreText.setPosition(common::WIN_WIDTH / 2 - scoreText.getGlobalBounds().width / 2,
+        common::WIN_HEIGHT / 2 + scoreText.getGlobalBounds().height - padding);
 
     std::string highScoreStr = "High Score: " + std::to_string(m_highScore);
     highScoreText.setFont(font);
     highScoreText.setString(highScoreStr);
-    highScoreText.setPosition(WIN_WIDTH / 2 - highScoreText.getGlobalBounds().width / 2,
-        WIN_HEIGHT / 2 + highScoreText.getGlobalBounds().height + padding);
+    highScoreText.setPosition(common::WIN_WIDTH / 2 - highScoreText.getGlobalBounds().width / 2,
+        common::WIN_HEIGHT / 2 + highScoreText.getGlobalBounds().height + padding);
 }
 
 

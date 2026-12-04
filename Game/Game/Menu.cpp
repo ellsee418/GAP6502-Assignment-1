@@ -24,10 +24,10 @@ void Menu::Init()
 	m_quit = new Button(m_font, "Quit", { 0.f,0.f });
 
 	float gap = 10.f;
-	m_play->SetPosition({ (WIN_WIDTH - m_play->GetBounds().width) / 2,
-		(WIN_HEIGHT - m_play->GetBounds().height - gap) / 2 });
-	m_quit->SetPosition({ (WIN_WIDTH - m_quit->GetBounds().width) / 2,
-		(WIN_HEIGHT + m_quit->GetBounds().height + gap) / 2 });
+	m_play->SetPosition({ (common::WIN_WIDTH - m_play->GetBounds().width) / 2,
+		(common::WIN_HEIGHT - m_play->GetBounds().height - gap) / 2 });
+	m_quit->SetPosition({ (common::WIN_WIDTH - m_quit->GetBounds().width) / 2,
+		(common::WIN_HEIGHT + m_quit->GetBounds().height + gap) / 2 });
 
 	m_buttons.push_back(m_play);
 	m_buttons.push_back(m_quit);

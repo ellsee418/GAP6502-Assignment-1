@@ -20,7 +20,7 @@ Game::~Game()
 
 void Game::Init()
 {
-	m_player = new Player({ WIN_WIDTH / 2.f, WIN_HEIGHT / 2.f }, sf::Color::Green);
+	m_player = new Player({ common::WIN_WIDTH / 2.f, common::WIN_HEIGHT / 2.f }, sf::Color::Green);
 	EntityManager::Get()->AddEntity(m_player);
 	UIManager::Get()->Init(m_player);
 

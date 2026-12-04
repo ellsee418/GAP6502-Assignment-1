@@ -19,7 +19,7 @@ Logger::Logger()
 void Logger::Init()
 {
 	ClearLogFolder();
-	m_logFile = fopen(m_logFileName, "w");
+	m_logFile = fopen(m_logFileName, "wb");
 	if (!m_logFile)
 		throw std::runtime_error("[Logger] Error opening log file.");
 }

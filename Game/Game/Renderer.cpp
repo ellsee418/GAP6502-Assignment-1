@@ -9,7 +9,7 @@
 
 Renderer* Renderer::sInstance = nullptr;
 
-Renderer::Renderer(unsigned int width = WIN_WIDTH, unsigned int height = WIN_HEIGHT)
+Renderer::Renderer(unsigned int width = common::WIN_WIDTH, unsigned int height = common::WIN_HEIGHT)
 	: m_window(nullptr), m_scoreText(), m_healthText()
 {
 	LOGA(SYSTEM, "[Renderer] Created Instance.");
@@ -19,7 +19,7 @@ Renderer::Renderer(unsigned int width = WIN_WIDTH, unsigned int height = WIN_HEI
 	const float padding = 10.f;
 	m_scoreText.setFont(m_font);
 	m_scoreText.setString("Score: 0       ");// hacky but in the name of optimisation
-	m_scoreText.setPosition(WIN_WIDTH - m_scoreText.getGlobalBounds().width,
+	m_scoreText.setPosition(common::WIN_WIDTH - m_scoreText.getGlobalBounds().width,
 		m_scoreText.getGlobalBounds().height);
 
 	m_healthText.setFont(m_font);
@@ -39,9 +39,9 @@ Renderer* Renderer::Get()
 
 void Renderer::Init()
 {
-	m_window = new sf::RenderWindow(sf::VideoMode({ WIN_WIDTH, WIN_HEIGHT }), "video game", sf::Style::Close);
-	m_window->setSize({ WIN_WIDTH, WIN_HEIGHT });
-	m_window->setFramerateLimit(FRAME_RATE);
+	m_window = new sf::RenderWindow(sf::VideoMode({ common::WIN_WIDTH, common::WIN_HEIGHT }), "video game", sf::Style::Close);
+	m_window->setSize({ common::WIN_WIDTH, common::WIN_HEIGHT });
+	m_window->setFramerateLimit(common::FRAME_RATE);
 	sf::Image icon;
 	if (icon.loadFromFile("Assets/icon.png"))
 		m_window->setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());
@@ -102,7 +102,7 @@ void Renderer::RenderMenu(std::vector<Button*>& vec, sf::Font font)
 
 	sf::Text title("video game", font);
 	float yGap = 150.f;
-	title.setPosition((WIN_WIDTH - title.getGlobalBounds().width) / 2, yGap);
+	title.setPosition((common::WIN_WIDTH - title.getGlobalBounds().width) / 2, yGap);
 	m_window->draw(title);
 
 	for (int i = 0; i < vec.size(); ++i)

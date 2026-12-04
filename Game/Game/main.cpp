@@ -5,6 +5,7 @@
 
 int main(int argc, char* argv[])
 {
+	common::MakeFolders();
 	MemoryManager::Get();
 	int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(129));// intential leak to track MM cleanup
 	Engine::Get()->Run();

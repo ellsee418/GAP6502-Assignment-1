@@ -50,13 +50,13 @@ inline void HandleCollidingBounds(IEntity* entity)
 	maxX = pos.x + size; maxY = pos.y + size;
 	
 	bool collided = false;
-	if (minX < 0 || maxX > WIN_WIDTH)
+	if (minX < 0 || maxX > common::WIN_WIDTH)
 	{
 		collided = true;
 		vel.x *= -1;
 	}
 
-	if (minY < 0 || maxY > WIN_HEIGHT)
+	if (minY < 0 || maxY > common::WIN_HEIGHT)
 	{
 		collided = true;
 		vel.y *= -1;

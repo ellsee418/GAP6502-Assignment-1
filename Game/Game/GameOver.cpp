@@ -23,7 +23,7 @@ void GameOver::Init()
 	sf::FloatRect textRect = m_text->getLocalBounds();
 	m_text->setOrigin(textRect.left + textRect.width / 2.f,
 		textRect.top + textRect.height / 2.f);
-	m_text->setPosition(WIN_WIDTH / 2.f, WIN_HEIGHT / 3.f);
+	m_text->setPosition(common::WIN_WIDTH / 2.f, common::WIN_HEIGHT / 3.f);
 
 }
 

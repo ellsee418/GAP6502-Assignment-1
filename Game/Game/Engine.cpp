@@ -21,7 +21,7 @@ Engine::Engine()
 {
 	LOGA(SYSTEM, "[Engine] Created Instance.");
 	InitRand();
-	FPSCounter::Get()->Init(FRAME_RATE, true);
+	FPSCounter::Get()->Init(common::FRAME_RATE, true);
 	Profiler::Get();
 	m_gameState->Enter();
 }

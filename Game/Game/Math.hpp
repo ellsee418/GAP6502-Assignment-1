@@ -43,8 +43,8 @@ inline sf::Vector2f RandomPosition(const sf::Vector2f& avoidPos)
     const float padding = 30.f;
     do
     {
-        newPos.x = RandomFloat(padding, WIN_WIDTH -  padding);
-        newPos.y = RandomFloat(padding, WIN_HEIGHT - padding);
+        newPos.x = RandomFloat(padding, common::WIN_WIDTH -  padding);
+        newPos.y = RandomFloat(padding, common::WIN_HEIGHT - padding);
 
     } while (Distance(newPos, avoidPos) < padding);
 
