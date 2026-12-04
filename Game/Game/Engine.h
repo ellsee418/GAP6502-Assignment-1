@@ -19,11 +19,9 @@ private:
 	~Engine();
 
 	bool HandleGameState();
-	void ChangeState();
-	//void ChangeState(IState* newState);
+	void ChangeState(const StateResult& m_currentState);
 
 	IState* m_gameState;
-	StateResult m_currentState;
 	bool m_endGame = false;
 	static Engine* sInstance;
 protected:

@@ -17,7 +17,7 @@
 Engine* Engine::sInstance = nullptr;
 
 Engine::Engine() 
-	: m_gameState(new Menu), m_currentState(StateResult::EStateMenu)
+	: m_gameState(new Menu)
 {
 	LOGA(SYSTEM, "[Engine] Created Instance.");
 	InitRand();
@@ -33,24 +33,23 @@ Engine::~Engine()
 bool Engine::HandleGameState()
 {
 	_SCOPE_TIMER;
-	m_currentState = m_gameState->Update();
-	ChangeState();
-
+	StateResult currentState = m_gameState->Update();
+	ChangeState(currentState);
 
 	return m_endGame;
 }
 
-void Engine::ChangeState()
+void Engine::ChangeState(const StateResult& state)
 {
 	_SCOPE_TIMER;
-	if (m_currentState == StateResult::EStateContinue) return;
+	if (state == StateResult::EStateContinue) return;
+
+	// temp == m_gameState -> quit leads to ~Engine where m_gameState is freed. temp is only in this scope
 	IState* temp = m_gameState;// dont want this if quit - not called too often though, shouldnt matter too much
 	m_gameState->Exit();
 
-	switch (m_currentState)
+	switch (state)
 	{
-	case StateResult::EStateContinue:
-		return;
 	case StateResult::EStateQuit:
 		m_endGame = true;
 		return;

@@ -67,7 +67,7 @@ void EntityManager::HandleEntities()
 		if (!e->Active()) continue;
 		HandleCollidingBounds(e);
 
-		for (size_t j = 0; j + 1 < vecSize; ++j)// check pairs once -> a,b == b,a
+		for (size_t j = i + 1; j < vecSize; ++j)// check pairs once -> a,b == b,a
 		{
 			IEntity* o = m_entities[j];
 			if (!o->Active()) continue;
