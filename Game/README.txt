@@ -6,6 +6,7 @@ Controls:
 don't die.
 
 Note:
-The BUILD folder should be kept inside the same folder as the as the assets folder, other wise all text will become
-unintelligible and file handling will not work. This may be humorous but is absolutely unintentional. Please keep this 
-in mind, and run the game in the forementioned folder. 
+Measurements for the game were taken at 60fps (FPSCounter values) where common.h -> FRAME_RATE was 120. I had some issues with SFML running at half of whatever value was passed in. (i.e. FRAME_RATE 60 yielded ~30fps)
+This is a common issue I found online, but has since corrected itself after making some optimisations for the technical report. (perhaps that was the issue)
+I have kept the FRAME_RATE at 120 for a closer representation of the data I collected using the profiler, but it was intended to be run capped at 60fps. 
+Please keep this in mind, since it is possible that the frame rate could be inaccurate when running it on another machine.

@@ -41,7 +41,7 @@ void Renderer::Init()
 {
 	m_window = new sf::RenderWindow(sf::VideoMode({ WIN_WIDTH, WIN_HEIGHT }), "video game", sf::Style::Close);
 	m_window->setSize({ WIN_WIDTH, WIN_HEIGHT });
-	m_window->setFramerateLimit(FRAME_RATE);// 120 -> ~60 likewise 60 -> ~30
+	m_window->setFramerateLimit(FRAME_RATE);
 	sf::Image icon;
 	if (icon.loadFromFile("Assets/icon.png"))
 		m_window->setIcon(icon.getSize().x, icon.getSize().y, icon.getPixelsPtr());

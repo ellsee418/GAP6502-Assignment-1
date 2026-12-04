@@ -9,7 +9,7 @@
 int main(int argc, char* argv[])
 {
 	MemoryManager::Get();
-	int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(129));// intential leak to track MM cleanup
+	//int* leak = static_cast<int*>(MemoryManager::Get()->Allocate(129));// intential leak to track MM cleanup
 	Engine::Get()->Run();
 	MemoryManager::Get()->DeInit();
 	// DeInit() logger
@@ -39,4 +39,5 @@ int main(int argc, char* argv[])
 - handle entities was called as often as RenderGame so i looked there first and optimised the collisions checks to not double check pairs but this didnt affect RenderGame.
 - Game::Update has same frequency so i look there now
 	refactored so memory is not allocated everytime and it did bring down the time slightly so that will do ig
+- memory leak cleanup for MM reset/deinit 
 */

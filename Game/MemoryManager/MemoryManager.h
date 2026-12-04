@@ -63,7 +63,7 @@ private:
 
 	void Init();
 	void CleanUp();
-	void CleanUpMemoryLeaks();
+	void CleanUpUnreleasedAllocations();
 
 	Slab m_slabs[sNumSlabs];
 	static const size_t HEADER_SIZE = sizeof(MetaData);

@@ -65,12 +65,12 @@ void MemoryManager::CleanUp()
 	}
 	LOGA(SUCCESS, "[MemoryManager] Slabs successfully cleaned up. ");
 
-	CleanUpMemoryLeaks();
+	CleanUpUnreleasedAllocations();
 
 	LOGA(SUCCESS, "[MemoryManager] Finalised Clean Up.");
 }
 
-void MemoryManager::CleanUpMemoryLeaks()
+void MemoryManager::CleanUpUnreleasedAllocations()
 {
 	LOGA(SYSTEM, "[MemoryManager] Cleaning heap... ");
 
