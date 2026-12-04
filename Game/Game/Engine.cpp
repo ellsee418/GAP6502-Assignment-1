@@ -17,7 +17,7 @@
 Engine* Engine::sInstance = nullptr;
 
 Engine::Engine() 
-	: m_gameState(new Menu)
+	: m_gameState(new Menu), m_currentState(StateResult::EStateMenu)
 {
 	LOGA(SYSTEM, "[Engine] Created Instance.");
 	InitRand();
@@ -33,40 +33,82 @@ Engine::~Engine()
 bool Engine::HandleGameState()
 {
 	_SCOPE_TIMER;
-	StateResult checkState = m_gameState->Update();
+	m_currentState = m_gameState->Update();
+	ChangeState();
 
-	switch (checkState)
-	{
-	case StateResult::EStateGame:
-		ChangeState(new Game);
-		break;
-	case StateResult::EStateMenu:
-		ChangeState(new Menu);
-		break;
-	case StateResult::EStateGameOver:
-		ChangeState(new GameOver);
-		break;
-	case StateResult::EStateQuit:
-		m_endGame = true;
-		break;
-	case StateResult::EStateContinue:
-		break;
-	}
+
 	return m_endGame;
 }
 
-void Engine::ChangeState(IState* newState)
+//bool Engine::HandleGameState()
+//{
+//	_SCOPE_TIMER;
+//	StateResult checkState = m_gameState->Update();
+//
+//	switch (checkState)
+//	{
+//	case StateResult::EStateContinue:
+//		break;
+//	case StateResult::EStateGame:
+//		ChangeState(new Game);
+//		break;
+//	case StateResult::EStateMenu:
+//		ChangeState(new Menu);
+//		break;
+//	case StateResult::EStateGameOver:
+//		ChangeState(new GameOver);
+//		break;
+//	case StateResult::EStateQuit:
+//		m_endGame = true;
+//		break;
+//	}
+//	return m_endGame;
+//}
+
+void Engine::ChangeState()
 {
 	_SCOPE_TIMER;
-	if (m_gameState == newState)
-		return;
-	IState* temp = m_gameState;
+	if (m_currentState == StateResult::EStateContinue) return;
+	IState* temp = m_gameState;// dont want this if quit - not called too often though, shouldnt matter too much
 	m_gameState->Exit();
-	m_gameState = newState;
+
+	switch (m_currentState)
+	{
+	case StateResult::EStateContinue:
+		return;
+	case StateResult::EStateQuit:
+		m_endGame = true;
+		return;
+	case StateResult::EStateGame:
+		m_gameState = new Game;
+		break;
+	case StateResult::EStateMenu:
+		m_gameState = new Menu;
+		break;
+	case StateResult::EStateGameOver:
+		m_gameState = new GameOver;
+		break;
+	}
 	m_gameState->Enter();
-	if (temp != nullptr)
-		delete temp;
+
+	if (temp) delete temp;
 }
+
+
+
+
+//void Engine::ChangeState(IState* newState)
+//{
+//	_SCOPE_TIMER;
+//	if (m_gameState == newState)
+//		return;
+//	IState* temp = m_gameState;
+//	m_gameState->Exit();
+//	m_gameState = newState;
+//	m_gameState->Enter();
+//	if (temp != nullptr)
+//		delete temp;
+//}
 
 Engine* Engine::Get()
 {
@@ -97,7 +139,6 @@ void Engine::Update()
 	while (!m_endGame)
 	{
 		if (HandleGameState()) break;
-		m_gameState->Update();
 		FPSCounter::Get()->Update();
 		m_endGame = EventManager::PollEvents(Renderer::Get()->Window());
 	}
