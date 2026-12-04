@@ -161,7 +161,7 @@ char* Logger::AppendColourToString(const LogType& type, const char* log)
 	char* out = static_cast<char*>(malloc(len));
 
 	if (out != NULL)
-		snprintf(out, len, "%s%s", colour, log);// might be using this wrong - no va_list
+		snprintf(out, len, "%s%s", colour, log);
 
 	return out;
 }
@@ -204,7 +204,6 @@ void Logger::ClearLogFolder()
 
 #else
 	throw std::runtime_error("[Logger] ClearLogFolder not implemented on this platform.");
-	// sorry matt :(
 #endif
 }
 

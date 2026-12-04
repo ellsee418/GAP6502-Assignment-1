@@ -41,7 +41,6 @@ inline void HandleCollidingEntity(IEntity* entity, IEntity* other)
 
 inline void HandleCollidingBounds(IEntity* entity)
 {
-	// better but not great lol
 	sf::Vector2f pos = entity->GetPosition();
 	sf::Vector2f vel = entity->GetVelocity();
 	float size = entity->Size();

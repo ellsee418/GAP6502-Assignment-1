@@ -9,7 +9,7 @@ class Timer
 public:
 	Timer();
 
-	void Tick(); // call on frame start
+	void Tick(); 
 	float GetDeltaTime() const;
 	float GetTotalTime() const;
 	void Reset();

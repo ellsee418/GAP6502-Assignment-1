@@ -1,6 +1,6 @@
 #pragma once
 #include "Logger.h"
-#include <unordered_map>// profiler
+#include <unordered_map>
 #include <chrono>
 #include "dtl.hpp"
 using nano = std::chrono::nanoseconds;
@@ -15,7 +15,6 @@ public:
 	static Profiler* Get();
 	void AddFuncToMap(const char* funcName, const std::chrono::nanoseconds& lifetime);
 	void AddFrameData(const FPS_Data& frameData);
-	
 	
 
 	Profiler(Profiler& other) = delete;

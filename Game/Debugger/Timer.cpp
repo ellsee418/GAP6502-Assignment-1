@@ -33,7 +33,7 @@ void Timer::Reset()
 
 tm Timer::GetCurrentTime()
 {
-	auto now = std::chrono::system_clock::now();// i genuinely couldnt get this to compile without auto
+	auto now = std::chrono::system_clock::now();// i genuinely couldnt get this to compile without auto - not in use though
 	std::time_t t = std::chrono::system_clock::to_time_t(now);
 
 	std::tm tmBuffer;

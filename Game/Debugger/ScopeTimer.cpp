@@ -2,7 +2,6 @@
 #include "Profiler.h"
 
 #ifdef _DEBUG
-
 ScopeTimer::ScopeTimer(const char* funcName)
 	: m_funcName(funcName), m_elapsed(0)
 {
