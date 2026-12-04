@@ -3,6 +3,7 @@
 #include <SFML/System/Vector2.hpp>
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/CircleShape.hpp>
+#include "Profiler.h"
 
 
 enum class EntityType {Entity, Character, Player, Enemy, Projectile};
@@ -37,7 +38,7 @@ private:
 
 };
 
-class Entity : public IEntity
+class Entity : public IEntity, InstanceCount<Entity>
 {
 public:
 	Entity(sf::Vector2f pos = { 0.f, 0.f }, sf::Color col = sf::Color::Red, float size = 30.f, int points = 3, float angle = 0.f);

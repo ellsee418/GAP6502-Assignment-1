@@ -2,9 +2,11 @@
 #include "Collision.hpp"
 #include "Renderer.h"
 #include "Entity.h"
-#include "Projectile.h"
 #include "ScopeTimer.h"
 
+//instance count
+#include "Enemy.h"
+#include "Projectile.h"
 
 EntityManager* EntityManager::sInstance = nullptr;
 
@@ -17,12 +19,17 @@ EntityManager* EntityManager::Get()
 void EntityManager::Init()
 {
 	sInstance = new EntityManager();
+	InstanceCount<Entity>::Reset();
+	InstanceCount<Enemy>::Reset();
 	InstanceCount<Projectile>::Reset();
 }
 
 void EntityManager::DeInit()
 {
+	InstanceCount<Entity>::PrintTotal();
+	InstanceCount<Enemy>::PrintTotal();
 	InstanceCount<Projectile>::PrintTotal();
+
 	ResetEntities();
 	delete sInstance;
 	sInstance = nullptr;
